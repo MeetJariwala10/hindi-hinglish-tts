@@ -1,0 +1,10 @@
+{
+  "title": "Hindi & Hinglish TTS Guide",
+  "subtitle": "Open-source streaming text-to-speech for Hindi, Hinglish and English",
+  "description": "Choose, train and ship open-source streaming text-to-speech for Hindi, Hinglish and English: 88 models, 277 datasets, GPU sizing, data curation, serving and evaluation, every fact sourced.",
+  "home_title": "Hindi & Hinglish TTS Guide: open-source text-to-speech models, datasets and fine-tuning",
+  "repo_url": "https://github.com/MeetJariwala10/hindi-hinglish-tts",
+  "site_url": "https://meetjariwala10.github.io/hindi-hinglish-tts/",
+  "google_site_verification": "",
+  "licence": "Code MIT, text and data CC BY 4.0"
+}

@@ -1,0 +1,1403 @@
+{
+ "cases": [
+  {
+   "id": "1",
+   "name": "Preset voices",
+   "building": "A fixed set of named voices (for example one Hindi female, one English male) that the agent calls by speaker id. No cloning.",
+   "row": "{\"audio\": \"inaya_0001.wav\", \"text\": \"आपका payment successful हो गया है।\", \"speaker\": \"inaya\", \"language\": \"hi\"}",
+   "row_note": "Qwen3-TTS also wants a ref_audio field, and recommends the same 10 to 15 s neutral clip on every row.",
+   "output": "Waveform in that voice, 24 or 48 kHz, produced from codec tokens or continuous latents.",
+   "data": "1 speaker per voice. Minimum 1 to 2 h of clean audio for a LoRA or SFT voice; 10 to 20 h per voice for studio quality with style coverage. Evidence: indus-pocket-tts used about 90 h of one voice; Orpheus says 300 lines per speaker; VoxCPM2 LoRA works from 5 to 50 clips.",
+   "audio": "48 kHz mono masters, 2 to 15 s clips, 100 to 300 ms silence at each edge, SNR 35 dB or better, one mic and room for the whole set.",
+   "text": "Human-verified transcript in spoken form (₹2,800 written as दो हज़ार आठ सौ रुपये), punctuation kept. At least 20% code-mixed lines if the voice must speak Hinglish.",
+   "datasets": "Rasa Hindi (female 27 h, male 24 h, CC-BY), SYSPIN Hindi and IndicTTS Hindi (licence to verify), LJSpeech, Hi-Fi TTS and LibriTTS-R for English. Most teams record their own voice talent.",
+   "eval": "WER or CER on held-out text the talent never read (Whisper-large-v3 for English, IndicConformer for Hindi), UTMOS, speaker similarity against real held-out clips, stop and runaway rate, MOS or MUSHRA (MANGO protocol covers Hindi and English), time to first audio.",
+   "pitfall": "Transcripts that do not match the audio for numbers and dates. indus-pocket-tts dropped about a third of its number lines for this. Long trailing silence makes models fail to stop."
+  },
+  {
+   "id": "2",
+   "name": "Preset voices plus voice cloning",
+   "building": "The preset voices, plus cloning any new voice from a 3 to 15 s reference clip at run time.",
+   "row": "{\"audio\": \"spk0412_07.wav\", \"text\": \"मैं आपकी booking अभी confirm करती हूँ।\", \"speaker\": \"spk0412\", \"ref_audio\": \"spk0412_02.wav\", \"language\": \"hi\"}",
+   "row_note": "The reference is a different clip of the same speaker. Speaker-encoder models (Qwen3-TTS, VoxCPM2, MOSS-TTS, Gepard, PocketTTS) do not need its transcript; continuation models (CosyVoice, F5) need it at inference.",
+   "output": "Waveform in the reference speaker's voice, saying new text.",
+   "data": "Many speakers matter more than many hours: 1,000+ speakers per major language, at least 3 clips each (ideally 5+ minutes), 500 to 2,000 h per language. Evidence: pocket-tts-hindi 932 h, IndicF5 1,417 h, PocketTTS Czech 976 h.",
+   "audio": "In-the-wild audio is fine after cleaning: music removal, VAD, DNSMOS 3.0 or better, 3 to 30 s clips, language-ID confidence above 0.8 (the Emilia-Pipe recipe). speaker_id is mandatory.",
+   "text": "Exact transcripts, re-checked with ASR; keep a CER column and drop clips above about 5% (studio) or 10% (crowd).",
+   "datasets": "IndicVoices-R (1,704 h, 10,496 speakers), IndicVoices (11.2K h transcribed), Kathbath (1,684 h), Vaani (2,122 h transcribed), Emilia-YODAS and HiFiTTS-2 for English. All CC-BY or CC0.",
+   "eval": "Seed-TTS-eval and LibriSpeech-PC (English), CV3-Eval, MiniMax multilingual set (includes Hindi), a speaker-disjoint Hindi split (pocket-tts-hindi held out 21 speakers), IV-R benchmark, CMOS and SMOS.",
+   "pitfall": "Licences: original Emilia, GigaSpeech, VoxBox and WorldSpeech are non-commercial. Speaker labels must be real, or prompt and target leak from the same recording."
+  },
+  {
+   "id": "3",
+   "name": "Control: emotion, tags, speed, pitch, naturalness",
+   "building": "Control delivery through inline tags (<laugh>), a style prefix, a natural-language caption, or numeric knobs such as speed 0.8x.",
+   "row": "{\"audio\": \"ira_c_0193.wav\", \"text\": \"जी बिल्कुल <laugh> मैं अभी check करती हूँ।\", \"emotion\": \"happy\", \"speaking_rate_sps\": 5.1, \"f0_mean_hz\": 212, \"caption\": \"A warm female voice, slightly fast, very clear recording\", \"events\": [{\"type\": \"laugh\", \"start\": 0.82, \"end\": 1.20}]}",
+   "row_note": "Store measurements, binned words and the rendered prompt separately, so you can switch between tags, captions and vectors without re-labelling.",
+   "output": "Audio that performs the tag or style at the right moment: the laugh where the tag sits, the requested speed and pitch.",
+   "data": "Labels come from the target audio (measured or captioned), so annotate natural expressive speech rather than recording one script per tag. Script only rare emotions and non-verbals. Rasa's paper: 1 h neutral plus 30 min expressive per voice already gives a fair system.",
+   "audio": "As in cases 1 and 2, plus event timestamps for non-verbal sounds (laugh, sigh, breath, fillers).",
+   "text": "A rich transcript with tags at word positions, plus the plain transcript. Put style as a prefix, not a suffix, so streaming sees it in the first chunk.",
+   "datasets": "Rasa (six Ekman emotions plus assistant and conversation styles, 22 Indian languages, CC-BY), Parler-TTS annotated sets and LibriTTS-P (English captions, CC-BY), CREMA-D (emotion intensity, ODbL), VocalSound (non-verbals, CC-BY-SA), DisfluencySpeech (fillers), otoSpeech-280h and AppTek call-centre (agent style). No open Indian dataset has inline laugh or sigh tags.",
+   "eval": "EmergentTTS-Eval (emotions, paralinguistics, questions), InstructTTSEval (APS, DSD, RP), emotion-classifier accuracy (emotion2vec+, calibrated on Rasa), NoVA-style tag placement and false positives, NV-Bench, speaking-rate error in syllables per second, pitch error in semitones, MINT-Bench for multilingual.",
+   "pitfall": "Nearly every tagged or captioned corpus is non-commercial. Data-Speech measures speaking rate with an English-only G2P; swap it for syllable counts in Hindi. Emotion classifiers are trained on English and Chinese."
+  },
+  {
+   "id": "4a",
+   "name": "One language (for example Hindi only)",
+   "building": "One language, one or more voices; adding it to a model that does not support it yet.",
+   "row": "{\"audio\": \"hi_0007.wav\", \"text\": \"कृपया 12 सितंबर से पहले भुगतान कर दीजिए।\", \"speaker\": \"hi_f1\", \"language\": \"hi\"}",
+   "row_note": "The language field is constant; everything else follows case 1 or 2.",
+   "output": "Hindi speech in the trained voices (or cloned voices, if trained as case 2).",
+   "data": "If the model already speaks Hindi: 1 to 20 h per preset voice. If you are adding Hindi: 100 h minimum to be intelligible (PocketTTS guidance), 500 to 1,000 h for strong multi-speaker quality, plus 10 to 30 h from 2 studio voices.",
+   "audio": "As in case 1 for studio voices, case 2 for the multi-speaker pool.",
+   "text": "First check the tokenizer covers Devanagari as real tokens (count tokens per word). If not, train a new SentencePiece tokenizer, as indus-pocket-tts did with 4,000 tokens. Build the Hindi text normaliser before finalising scripts.",
+   "datasets": "Rasa Hindi, SYSPIN Hindi, IndicTTS Hindi, IndicVoices-R Hindi, IndicVoices Hindi, Kathbath Hindi.",
+   "eval": "CER with IndicConformer on FLEURS Hindi sentences, SpeechArenaBench (Hindi), MANGO-style MUSHRA.",
+   "pitfall": "A model trained only on Devanagari reads romanised Hindi (aap kaise hain) as English, which indus-pocket-tts documents as a limitation."
+  },
+  {
+   "id": "4b",
+   "name": "Several languages, including English, Hindi and Hinglish",
+   "building": "One model that speaks English and Hindi and switches mid-sentence (Hinglish), with more languages as a bonus.",
+   "row": "{\"audio\": \"cs_0331.wav\", \"text\": \"आपका order कल deliver हो जाएगा, tracking link SMS पर भेज दिया है।\", \"speaker\": \"hi_f1\", \"language\": \"hi-en\"}",
+   "row_note": "A language tag on every row, and a dedicated code-mixed bucket. English words in Latin script match what an LLM will actually send.",
+   "output": "Speech that switches language inside one sentence without changing voice.",
+   "data": "Per language 300 to 500 h of multi-speaker data plus 10 to 20 h from 2 studio voices; English 2,000 h or more; code-mixed utterances at least 5% of the Indian data. When extending a model, replay its existing languages roughly 50/50 to avoid forgetting.",
+   "audio": "As cases 1 and 2. Speakers recorded in both languages help cross-lingual cloning keep the same voice.",
+   "text": "Pick one script policy for English words and keep it identical in training and at inference; ideally also collect a subset with English words transliterated into Devanagari.",
+   "datasets": "MUCS 2021 Hindi-English (OpenSLR-104, 95 h, CC-BY-SA), Spoken-Tutorial (CC-BY), IndicVoices (English words written in Devanagari), HumynLabs Hinglish customer support, Svarah (Indian-accented English), plus the case 2 pools.",
+   "eval": "MiniMax 24-language set (Hindi is its only Indian language), per-language CER on FLEURS, code-mix WER on the MUCS test set (5.18 h), SpeechArenaBench, and a regression run on the base languages.",
+   "pitfall": "pocket-tts-hindi explicitly did not test code-switching, so Hinglish has to be in the training data, not assumed."
+  }
+ ],
+ "io_shapes": [
+  {
+   "shape": "Plain text and audio pairs",
+   "rows": "audio, text, and optionally speaker",
+   "models": "LJSpeech, Piper and VITS, NeMo, CosyVoice (speaker embedding extracted), F5 (infills part of the same clip), dots.tts, Orpheus",
+   "prompt_text": "Not needed (F5 uses the clip's own transcript)",
+   "speaker_labels": "Only for multi-speaker preset voices"
+  },
+  {
+   "shape": "Explicit reference and target pairs",
+   "rows": "audio, text, ref_audio",
+   "models": "Qwen3-TTS, VoxCPM2 (30 to 50% of rows carry a reference), MOSS-TTS, NeMo MagpieTTS, XTTS-v2",
+   "prompt_text": "No, reference audio only",
+   "speaker_labels": "Yes, to pick a different clip of the same speaker"
+  },
+  {
+   "shape": "Reference sampled during training",
+   "rows": "audio, text, speaker, plus word alignments for PocketTTS",
+   "models": "PocketTTS (random 5 s window elsewhere in the same file), Gepard (random other clip of the same speaker, 3 to 15 s)",
+   "prompt_text": "No",
+   "speaker_labels": "Yes, or long single-speaker recordings"
+  }
+ ],
+ "formats": [
+  {
+   "model": "Qwen3-TTS",
+   "how": "Single-speaker SFT on the Base model; multi-speaker support is announced for later. Output is a CustomVoice-style model called with speaker=\"name\".",
+   "example": "{\"audio\":\"./data/utt0001.wav\",\"text\":\"She said she would be here by noon.\",\"ref_audio\":\"./data/ref.wav\"}",
+   "audio": "24 kHz only (asserted in code)",
+   "steps": "prepare_data.py encodes audio to 16-codebook 12.5 Hz codes, then sft_12hz.py (lr 2e-6, 10 epochs in the example)",
+   "url": "https://github.com/QwenLM/Qwen3-TTS/tree/main/finetuning"
+  },
+  {
+   "model": "CosyVoice 2 and 3",
+   "how": "Kaldi-style folders, then speaker embeddings and speech tokens are extracted, then packed to parquet.",
+   "example": "wav.scp: utt1 /data/utt1.wav\ntext: utt1 normalized transcript\nutt2spk: utt1 spk1\ninstruct (v3): utt1 You are a helpful assistant.<|endofprompt|>",
+   "audio": "16 kHz for the tokenizer, 24 kHz output; clips 1 to 60 s, tokenizer rejects over 30 s",
+   "steps": "extract_embedding.py, extract_speech_token.py, make_parquet_list.py, then train",
+   "url": "https://github.com/FunAudioLLM/CosyVoice"
+  },
+  {
+   "model": "VoxCPM2",
+   "how": "JSONL manifest; LoRA or full SFT. Reference cloning pairs are explicit and optional.",
+   "example": "{\"audio\":\"a2.wav\",\"text\":\"Transcript of audio 2.\",\"ref_audio\":\"a1.wav\",\"duration\":3.5}",
+   "audio": "16 kHz encoder, 48 kHz output; 3 to 30 s; trailing silence under 0.5 s",
+   "steps": "train_voxcpm_finetune.py; LoRA r=32, about 20 GB VRAM (full FT about 40 GB)",
+   "url": "https://voxcpm.readthedocs.io/en/latest/finetuning/finetune.html"
+  },
+  {
+   "model": "PocketTTS",
+   "how": "JSONL with word-level forced alignments (required). New language: train a SentencePiece tokenizer and reset text embeddings.",
+   "example": "{\"path\":\"chapter.mp3\",\"start\":12.34,\"duration\":7.9,\"transcript\":\"...\",\"speaker\":\"id\",\"words\":[{\"word\":\"Hello\",\"start\":0.12,\"end\":0.40}]}",
+   "audio": "24 kHz (Mimi); crops to 30 s; voice prompt 5 s from the same file",
+   "steps": "prepare_data.py with CTC alignment, train_tokenizer.py, finetune_language.yaml",
+   "url": "https://github.com/kyutai-labs/pocket-tts/tree/main/training"
+  },
+  {
+   "model": "F5-TTS",
+   "how": "Pipe-separated CSV. Character vocabulary, so a new script needs vocab extension (as IndicF5 did).",
+   "example": "audio_file|text\n/abs/wavs/0001.wav|She said she would be here by noon.",
+   "audio": "24 kHz; 0.3 to 30 s",
+   "steps": "prepare_csv_wavs.py, then finetune",
+   "url": "https://github.com/SWivid/F5-TTS/tree/main/src/f5_tts/train"
+  },
+  {
+   "model": "Orpheus",
+   "how": "A Hugging Face dataset with text and audio columns; tags like <laugh> are just text. Prefix the speaker name for multi-speaker.",
+   "example": "text: \"tara: Jake, have you started packing? <laugh>\"  audio: (48 kHz wav)",
+   "audio": "Encoded to SNAC 24 kHz",
+   "steps": "preprocessing notebook, then finetune/train.py (HF Trainer, lr 5e-5)",
+   "url": "https://github.com/canopyai/Orpheus-TTS"
+  },
+  {
+   "model": "MOSS-TTS",
+   "how": "JSONL; audio is pre-encoded to codes. Set language whenever known. Dialogue and voice-design variants use extra fields.",
+   "example": "{\"audio\":\"utt1.wav\",\"text\":\"...\",\"ref_audio\":\"ref.wav\",\"language\":\"English\"}",
+   "audio": "24 kHz (v1 tokenizer) or 48 kHz stereo (v2)",
+   "steps": "prepare_data.py, then architecture-specific finetuning README; lr 1e-5, 3 epochs",
+   "url": "https://github.com/OpenMOSS/MOSS-TTS"
+  },
+  {
+   "model": "dots.tts",
+   "how": "JSONL with fid, text, audio; several sources mixed by weight.",
+   "example": "{\"fid\":\"LJ001-0001\",\"audio\":\"/data/wavs/LJ001-0001.wav\",\"text\":\"...\"}",
+   "audio": "48 kHz; edge silence normalised to 250 ms",
+   "steps": "accelerate launch scripts/train_dots_tts.py --config configs/dots_tts.yaml",
+   "url": "https://github.com/studio-dots-ai/dots.tts"
+  },
+  {
+   "model": "Gepard-1.0",
+   "how": "A Hugging Face dataset of pre-computed NanoCodec codes plus transcript and speaker id; at least 3 clips per speaker.",
+   "example": "columns: nano_layer_1 .. nano_layer_8, encoded_len, text, speaker_id",
+   "audio": "22.05 kHz; up to 40 s; references cropped to 3 to 15 s",
+   "steps": "nano-codec-processing-pipeline, then gepard-train (LoRA; about 50/50 replay of existing languages)",
+   "url": "https://github.com/nineninesix-ai/gepard-train"
+  },
+  {
+   "model": "XTTS-v2",
+   "how": "Pipe CSV with speaker name; the conditioning clip is a 3 to 6 s slice.",
+   "example": "audio_file|text|speaker_name\nwavs/me_00000001.wav|Hello there.|me",
+   "audio": "22.05 kHz in, 24 kHz out; target up to about 11.6 s",
+   "steps": "train_gpt_xtts.py recipe or the Gradio fine-tune demo",
+   "url": "https://github.com/idiap/coqui-ai-TTS"
+  },
+  {
+   "model": "Piper (VITS)",
+   "how": "Pipe CSV; text becomes espeak-ng phonemes (espeak-ng has a Hindi voice).",
+   "example": "utt1.wav|Text for utterance 1.\nutt1.wav|speaker_1|Text for utterance 1.",
+   "audio": "22.05 kHz",
+   "steps": "piper training with --ckpt_path from an existing voice",
+   "url": "https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/TRAINING.md"
+  },
+  {
+   "model": "NVIDIA NeMo (MagpieTTS)",
+   "how": "JSON-lines manifest; MagpieTTS adds context-audio fields for explicit reference pairs.",
+   "example": "{\"audio_filepath\":\"/data/wavs/LJ001-0001.wav\",\"text\":\"It'll be $16 sir.\",\"normalized_text\":\"It'll be sixteen dollars sir.\",\"speaker\":0,\"duration\":2.35}",
+   "audio": "22.05 or 44.1 kHz",
+   "steps": "NeMo TTS recipes; nemo_text_processing for normalisation",
+   "url": "https://github.com/NVIDIA-NeMo/Speech"
+  }
+ ],
+ "audio_specs": [
+  [
+   "Qwen3-TTS",
+   "24 kHz",
+   "24 kHz",
+   "not specified"
+  ],
+  [
+   "CosyVoice 2 and 3",
+   "16 kHz tokenizer, 24 kHz decoder",
+   "24 kHz",
+   "1 to 60 s; tokenizer max 30 s"
+  ],
+  [
+   "VoxCPM2",
+   "16 kHz",
+   "48 kHz",
+   "3 to 30 s; trailing silence under 0.5 s"
+  ],
+  [
+   "PocketTTS",
+   "24 kHz",
+   "24 kHz",
+   "crop to 30 s; prompt up to 5 s"
+  ],
+  [
+   "F5-TTS",
+   "24 kHz",
+   "24 kHz",
+   "0.3 to 30 s"
+  ],
+  [
+   "XTTS-v2",
+   "22.05 kHz",
+   "24 kHz",
+   "target up to 11.6 s; reference 3 to 6 s"
+  ],
+  [
+   "dots.tts",
+   "48 kHz",
+   "48 kHz",
+   "up to 30 s; 250 ms edges"
+  ],
+  [
+   "Gepard-1.0",
+   "22.05 kHz",
+   "22.05 kHz",
+   "up to 40 s; reference 3 to 15 s"
+  ],
+  [
+   "MOSS-TTS",
+   "24 kHz (v1), 48 kHz stereo (v2)",
+   "same",
+   ""
+  ],
+  [
+   "Piper, LJSpeech, NeMo",
+   "22.05 kHz (NeMo also 44.1 kHz)",
+   "same",
+   "1 to 10 s typical"
+  ]
+ ],
+ "controls": [
+  {
+   "mechanism": "Inline event tags in the transcript",
+   "examples": "Orpheus <laugh>, Chatterbox-Turbo [chuckle], Dia (laughs), CosyVoice [breath], Higgs TTS 3 <|sfx:laughter|>",
+   "data": "Event timestamps aligned to words",
+   "fit": "Best fit for a streaming agent: the LLM writes tags inline as it streams text"
+  },
+  {
+   "mechanism": "Style prefix for the whole utterance",
+   "examples": "Maya1 and rumik-oss-1 <description=\"warm, Hindi accent, fast pace\">, Higgs TTS 3 <|emotion:elation|>",
+   "data": "One label per clip, from an emotion classifier or human",
+   "fit": "Good as a prefix. svara-TTS puts it at the end (<happy>), which a streaming model sees too late"
+  },
+  {
+   "mechanism": "Natural-language caption or instruction",
+   "examples": "Parler and Indic Parler captions, Qwen3-TTS instruct and VoiceDesign, CosyVoice instruction before <|endofprompt|>, Fish S2 [whisper in small voice]",
+   "data": "A captioning pipeline: Data-Speech measurements plus an LLM, or an audio LLM captioner",
+   "fit": "Good for a persona set once per session; long prompts add prefill latency"
+  },
+  {
+   "mechanism": "Numeric knobs outside the text",
+   "examples": "Zonos emotion vector, pitch_std and speaking_rate; IndexTTS emotion vector and duration_factor (2.5); Chatterbox exaggeration",
+   "data": "The label is the measurement (emotion posteriors, syllables per second, F0)",
+   "fit": "Good for server-side speed and loudness; emotion is entangled with pitch"
+  },
+  {
+   "mechanism": "Emotion reference audio",
+   "examples": "IndexTTS-2 separate emotion prompt, CosyVoice zero-shot",
+   "data": "A bank of reference clips per emotion per voice",
+   "fit": "Useful for brand voice plus emotion libraries"
+  }
+ ],
+ "annotation": [
+  [
+   "utt_id, speaker_id, source, licence, consent_commercial",
+   "ingest",
+   "Drop non-commercial data from product training"
+  ],
+  [
+   "language, script, code_switch_ratio",
+   "Language ID on text; per-word script detection",
+   "Multilingual and Hinglish control"
+  ],
+  [
+   "transcript_raw, transcript_spoken",
+   "Human or ASR (IndicConformer, Whisper-large-v3), then the normaliser",
+   "Text input"
+  ],
+  [
+   "transcript_rich, events[]",
+   "Non-verbal detector plus ASR word timestamps, or an audio-LLM rich transcriber (Fish S2 recipe); human-verify a seed set",
+   "Inline tags and their placement"
+  ],
+  [
+   "fillers[] and disfluency flags",
+   "Verbatim ASR; DisfluencySpeech-style clean and natural transcripts",
+   "Natural agent speech, or a clean mode"
+  ],
+  [
+   "duration, speech_duration",
+   "Silero VAD or Brouhaha",
+   "Rate denominators"
+  ],
+  [
+   "speaking_rate_sps, pauses[]",
+   "Syllable counts (aksharas for Hindi) over VAD speech; forced alignment (MFA, CTC aligner)",
+   "Speed control and speed evaluation"
+  ],
+  [
+   "f0_mean, f0_std, energy_lufs, whisper_flag",
+   "PENN or torchcrepe; pyloudnorm; periodicity",
+   "Pitch, loudness and whisper control"
+  ],
+  [
+   "snr, c50, pesq, dnsmos, utmos",
+   "Brouhaha, TorchAudio SQUIM, DNSMOS, UTMOS",
+   "Quality filter and clarity words in captions"
+  ],
+  [
+   "gender, age_bucket, accent",
+   "Metadata or Vox-Profile (verify on Indian accents)",
+   "Voice design captions"
+  ],
+  [
+   "emotion_label, emotion_posteriors, intensity",
+   "emotion2vec+ calibrated on Rasa gold labels, plus a human seed",
+   "Emotion tag or vector"
+  ],
+  [
+   "speaking_style",
+   "Source metadata (Rasa style column: conversation, command, news, book) plus LLM text classification",
+   "Style prefix"
+  ],
+  [
+   "caption_descriptive, caption_short, caption_masked, caption_hindi",
+   "LLM rewrite of the measured attributes; translate for Hindi captions",
+   "Caption conditioning that tolerates short prompts"
+  ],
+  [
+   "label_provenance, label_confidence",
+   "Pipeline",
+   "Filtering and re-labelling"
+  ]
+ ],
+ "spec": [
+  {
+   "title": "Every recording",
+   "items": [
+    "Record 48 kHz, 24-bit (16-bit is fine) mono WAV, one speaker per file; keep untouched masters and downsample per model (24, 22.05 or 16 kHz).",
+    "Clips of 2 to 15 s (hard limits 1 to 30 s), with 10% short agent turns of 1 to 3 s (\"Sure.\", \"One moment please\") and some 15 to 25 s multi-sentence clips.",
+    "100 to 300 ms of silence at each edge, no clipped first or last word, peaks at or below -1 dBFS, loudness about -23 to -20 LUFS.",
+    "Noise floor at or below -60 dBFS in studio (SNR 35 dB or better); for crowd audio keep DNSMOS 3.0 or better; no music or background speech.",
+    "Three text columns: text_raw (as an LLM would send it: \"₹1,250 on 5/3\"), text_spoken (as actually said), text_tagged (with laugh and pause tags).",
+    "ASR re-check on every clip, stored as a CER column.",
+    "Written consent covering synthetic voice use and cloning, one consent_id per speaker."
+   ]
+  },
+  {
+   "title": "Preset voice",
+   "items": [
+    "1 speaker per voice; plan a male and female voice per language.",
+    "Minimum 1 to 2 h clean for a LoRA or SFT voice; aim for 10 to 20 h for studio quality.",
+    "Content: 50% conversational agent turns, 20% entities (numbers, dates, currency, phone numbers, addresses, brand names), 15% long-form, 10% expressive, 5% non-verbal with tags; at least 20% code-mixed lines for Hindi voices.",
+    "One mic, room and session setup for the whole set.",
+    "Hold out 2% plus a list of domain sentences the talent never read."
+   ]
+  },
+  {
+   "title": "Cloning-capable",
+   "items": [
+    "1,000+ distinct speakers per major language, balanced by gender, age and region.",
+    "At least 3 clips per speaker, ideally 20 clips or 5 minutes.",
+    "500 to 2,000 h per language, plus replay of the base model's languages (about 50/50).",
+    "speaker_id is mandatory; add session_id and word alignments (PocketTTS needs them).",
+    "Record some speakers in both Hindi and English for cross-lingual cloning."
+   ]
+  },
+  {
+   "title": "Adding Hindi or Hinglish",
+   "items": [
+    "Check tokenizer coverage first (tokens per Devanagari word); extend or retrain it if Hindi falls back to bytes.",
+    "100 h minimum to be intelligible, 500 to 1,000 h for strong quality, plus 10 to 30 h from 2 studio voices.",
+    "15 to 25% natural Hindi-English code-mixed utterances, with English words in one fixed script (Latin recommended).",
+    "Build the Hindi normaliser (numbers, ₹, dates, units, abbreviations) before finalising recording scripts, and record the spoken forms.",
+    "Evaluate with IndicConformer CER on FLEURS Hindi, a code-mix test set, and SpeechArenaBench."
+   ]
+  }
+ ],
+ "datasets": [
+  {
+   "name": "LJSpeech 1.1",
+   "org": "Keith Ito",
+   "cases": [
+    "1"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "~24 h, 13,100 clips",
+   "speakers": "1",
+   "what": "Studio single-speaker read speech, 22.05 kHz",
+   "licence": "Public domain",
+   "commercial": "yes",
+   "updated": "2024-08-14",
+   "url": "https://huggingface.co/datasets/keithito/lj_speech"
+  },
+  {
+   "name": "Hi-Fi TTS",
+   "org": "NVIDIA (OpenSLR 109)",
+   "cases": [
+    "1"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "291.6 h",
+   "speakers": "10 (17+ h each)",
+   "what": "Studio-quality audiobook speakers, 44.1 kHz",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2023-11-30",
+   "url": "https://www.openslr.org/109/"
+  },
+  {
+   "name": "HiFiTTS-2",
+   "org": "NVIDIA",
+   "cases": [
+    "1",
+    "2"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "36.7k h",
+   "speakers": "~5,000",
+   "what": "LibriVox metadata with bandwidth, WER, CER per utterance",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025-11-18",
+   "url": "https://huggingface.co/datasets/nvidia/hifitts-2"
+  },
+  {
+   "name": "VCTK",
+   "org": "CSTR Edinburgh",
+   "cases": [
+    "1",
+    "2"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English (accents)",
+   "size": "~44 h",
+   "speakers": "110",
+   "what": "Accented read speech, 48 kHz",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2024-08-14",
+   "url": "https://huggingface.co/datasets/CSTR-Edinburgh/vctk"
+  },
+  {
+   "name": "LibriTTS-R",
+   "org": "Google",
+   "cases": [
+    "1",
+    "2"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "585 h",
+   "speakers": "2,456",
+   "what": "Restored LibriTTS, 24 kHz",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2024-02-09",
+   "url": "https://huggingface.co/datasets/mythicinfinity/libritts_r"
+  },
+  {
+   "name": "Rasa",
+   "org": "AI4Bharat",
+   "cases": [
+    "1",
+    "3",
+    "4"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "22 Indian languages incl. Hindi",
+   "size": "1,145 h",
+   "speakers": "44 (1 male + 1 female per language)",
+   "what": "Studio expressive: six Ekman emotions, assistant commands, conversation, news, books; 48 kHz",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2026-06-06",
+   "url": "https://huggingface.co/datasets/ai4bharat/Rasa"
+  },
+  {
+   "name": "IndicTTS",
+   "org": "IIT Madras",
+   "cases": [
+    "1",
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "13 Indian languages incl. Hindi, plus Indian English",
+   "size": "~10 h per language (Hindi mirror 10.33 h)",
+   "speakers": "2 per language",
+   "what": "Studio read speech, 48 kHz",
+   "licence": "Custom IIT Madras licence; some mirrors tag CC-BY",
+   "commercial": "verify",
+   "updated": "2025-06",
+   "url": "https://github.com/AI4Bharat/Indic-TTS"
+  },
+  {
+   "name": "SYSPIN",
+   "org": "IISc SPIRE Lab and Bhashini",
+   "cases": [
+    "1",
+    "4"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "9 languages incl. Hindi, Bhojpuri, Magahi, Maithili, Chhattisgarhi",
+   "size": "1,706.5 h (aggregator figure)",
+   "speakers": "18",
+   "what": "Studio TTS corpora (agriculture and finance domains)",
+   "licence": "CC-BY-4.0 per community copies; verify at source",
+   "commercial": "verify",
+   "updated": "2026",
+   "url": "https://syspin.iisc.ac.in/"
+  },
+  {
+   "name": "Google crowdsourced Indic TTS",
+   "org": "Google (OpenSLR 37, 63 to 66, 78, 79)",
+   "cases": [
+    "1",
+    "4"
+   ],
+   "en": 0,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "Bengali, Malayalam, Marathi, Tamil, Telugu, Gujarati, Kannada (no Hindi)",
+   "size": "small per language",
+   "speakers": "volunteers, male and female",
+   "what": "High-quality read speech, 48 kHz",
+   "licence": "CC-BY-SA-4.0",
+   "commercial": "yes",
+   "updated": "2020",
+   "url": "https://www.openslr.org/64/"
+  },
+  {
+   "name": "Expresso",
+   "org": "Meta",
+   "cases": [
+    "1",
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "40 h",
+   "speakers": "4",
+   "what": "Studio expressive: 8 read styles, 26 improvised dialogue styles",
+   "licence": "CC-BY-NC-4.0",
+   "commercial": "no",
+   "updated": "2024-04-30",
+   "url": "https://huggingface.co/datasets/ylacombe/expresso"
+  },
+  {
+   "name": "IndicVoices-R",
+   "org": "AI4Bharat",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "22 Indian languages incl. Hindi",
+   "size": "1,704 h",
+   "speakers": "10,496",
+   "what": "TTS-restored natural speech with snr, c50, speaking_rate and cer columns; 48 kHz",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025-03-06",
+   "url": "https://huggingface.co/datasets/ai4bharat/indicvoices_r"
+  },
+  {
+   "name": "IndicVoices",
+   "org": "AI4Bharat",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 1,
+   "langs": "22 Indian languages incl. Hindi",
+   "size": "23.7K h recorded, 11.2K h transcribed",
+   "speakers": "51K",
+   "what": "Natural read, extempore and conversational speech; English words written in Devanagari",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2026-06-15",
+   "url": "https://huggingface.co/datasets/ai4bharat/IndicVoices"
+  },
+  {
+   "name": "Kathbath",
+   "org": "AI4Bharat",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "12 Indian languages incl. Hindi",
+   "size": "1,684 h",
+   "speakers": "1,218",
+   "what": "Read speech, phone-grade quality",
+   "licence": "CC0 / CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025-03-07",
+   "url": "https://huggingface.co/datasets/ai4bharat/Kathbath"
+  },
+  {
+   "name": "Shrutilipi",
+   "org": "AI4Bharat",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "12 Indian languages incl. Hindi",
+   "size": "6,400+ h",
+   "speakers": "newsreaders",
+   "what": "All India Radio news with mined alignments",
+   "licence": "CC-BY-4.0 (check AIR content rights)",
+   "commercial": "verify",
+   "updated": "2025-03-07",
+   "url": "https://huggingface.co/datasets/ai4bharat/Shrutilipi"
+  },
+  {
+   "name": "Vaani",
+   "org": "ARTPARK-IISc and Google",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "105 languages and dialects incl. Hindi",
+   "size": "~31,278 h audio, 2,122 h transcribed",
+   "speakers": "156K",
+   "what": "Image-prompted spontaneous speech from 165 districts",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2026-09-17",
+   "url": "https://huggingface.co/datasets/ARTPARK-IISc/Vaani"
+  },
+  {
+   "name": "Emilia (original)",
+   "org": "Amphion",
+   "cases": [
+    "2"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English, Chinese, German, French, Japanese, Korean",
+   "size": "101.7k h",
+   "speakers": "very many",
+   "what": "In-the-wild talk shows and podcasts, cleaned with Emilia-Pipe",
+   "licence": "CC-BY-NC-4.0",
+   "commercial": "no",
+   "updated": "2025-02-28",
+   "url": "https://huggingface.co/datasets/amphion/Emilia-Dataset"
+  },
+  {
+   "name": "Emilia-YODAS",
+   "org": "Amphion",
+   "cases": [
+    "2",
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English, Chinese, German, French, Japanese, Korean",
+   "size": "113.9k h",
+   "speakers": "very many",
+   "what": "In-the-wild speech from CC-licensed YouTube, same pipeline",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025-02-28",
+   "url": "https://huggingface.co/datasets/amphion/Emilia-Dataset"
+  },
+  {
+   "name": "LibriHeavy",
+   "org": "k2-fsa",
+   "cases": [
+    "2"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "50k h",
+   "speakers": "~7,000",
+   "what": "Audiobooks with punctuation, casing and context; 16 kHz",
+   "licence": "Apache-2.0",
+   "commercial": "yes",
+   "updated": "2023-09-19",
+   "url": "https://huggingface.co/datasets/pkufool/libriheavy"
+  },
+  {
+   "name": "MLS",
+   "org": "Meta",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "8 European languages",
+   "size": "~50.5k h",
+   "speakers": "thousands",
+   "what": "Multilingual audiobooks, 16 kHz",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2024-08-12",
+   "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech"
+  },
+  {
+   "name": "YODAS2",
+   "org": "ESPnet",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "~149 languages incl. Hindi",
+   "size": "very large",
+   "speakers": "very many",
+   "what": "Long-form CC-licensed YouTube, noisy captions (re-transcribe and filter)",
+   "licence": "CC-BY-3.0",
+   "commercial": "yes",
+   "updated": "2025-05-15",
+   "url": "https://huggingface.co/datasets/espnet/yodas2"
+  },
+  {
+   "name": "LEMAS",
+   "org": "LEMAS Project",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "10 languages (no Indian)",
+   "size": "150k+ h",
+   "speakers": "many",
+   "what": "Word-level aligned multilingual speech",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2026-03",
+   "url": "https://huggingface.co/datasets/LEMAS-Project/LEMAS-Dataset-train"
+  },
+  {
+   "name": "Sidon-restored MLS, YODAS2, Common Voice 22",
+   "org": "sarulab",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "MLS 8 languages; YODAS2 ~149; CV22 many",
+   "size": "MLS-scale and larger",
+   "speakers": "many",
+   "what": "Speech-restored versions at 24 to 48 kHz",
+   "licence": "CC-BY-4.0 / CC-BY-3.0 / CC0",
+   "commercial": "yes",
+   "updated": "2025-11",
+   "url": "https://huggingface.co/datasets/sarulab-speech/mls_sidon"
+  },
+  {
+   "name": "Common Voice",
+   "org": "Mozilla",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "100+ languages; Hindi only 15.7 validated h",
+   "size": "29,295 validated h",
+   "speakers": "very many",
+   "what": "Crowd read speech, phone mics; now only via Mozilla Data Collective",
+   "licence": "CC0",
+   "commercial": "yes",
+   "updated": "2026-09-11",
+   "url": "https://commonvoice.mozilla.org/"
+  },
+  {
+   "name": "GigaSpeech",
+   "org": "SpeechColab",
+   "cases": [
+    "2"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "10k h",
+   "speakers": "many",
+   "what": "Podcasts and YouTube; access terms are non-commercial",
+   "licence": "Non-commercial terms",
+   "commercial": "no",
+   "updated": "2026-02-07",
+   "url": "https://huggingface.co/datasets/speechcolab/gigaspeech"
+  },
+  {
+   "name": "VoxBox",
+   "org": "SparkAudio",
+   "cases": [
+    "2"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "Chinese, English",
+   "size": "aggregate",
+   "speakers": "many",
+   "what": "Aggregate with age, gender and emotion labels",
+   "licence": "CC-BY-NC-SA-4.0",
+   "commercial": "no",
+   "updated": "2025-04-15",
+   "url": "https://huggingface.co/datasets/SparkAudio/voxbox"
+  },
+  {
+   "name": "WorldSpeech",
+   "org": "disco-eth",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "88 languages",
+   "size": "65,072 h",
+   "speakers": "many",
+   "what": "Human-transcribed parliaments, broadcasters, audiobooks",
+   "licence": "CC-BY-NC-4.0",
+   "commercial": "no",
+   "updated": "2026-05-18",
+   "url": "https://huggingface.co/datasets/disco-eth/WorldSpeech"
+  },
+  {
+   "name": "MUCS 2021 Hindi-English",
+   "org": "IIT Madras and Microsoft (OpenSLR 104)",
+   "cases": [
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 1,
+   "langs": "Hindi-English and Bengali-English code-mixed",
+   "size": "hi-en 95 h (89.9 train + 5.2 test)",
+   "speakers": "many",
+   "what": "Spoken technical tutorials with natural code-switching",
+   "licence": "CC-BY-SA-4.0",
+   "commercial": "yes",
+   "updated": "2021",
+   "url": "https://www.openslr.org/104/"
+  },
+  {
+   "name": "Spoken-Tutorial (BhasaAnuvaad)",
+   "org": "AI4Bharat",
+   "cases": [
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 1,
+   "langs": "13 Indian languages plus English",
+   "size": "part of 44,400 h",
+   "speakers": "many",
+   "what": "Technical lectures with natural English-term code-mixing",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025",
+   "url": "https://huggingface.co/datasets/ai4bharat/Spoken-Tutorial"
+  },
+  {
+   "name": "hinglish (aggregator)",
+   "org": "agarwalayushi",
+   "cases": [
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 1,
+   "langs": "Hindi, Hinglish, Indian English",
+   "size": "2,264+ h, 815K clips",
+   "speakers": "6,304",
+   "what": "Aggregate of 14 corpora with hi-en tags; treat as a pointer list",
+   "licence": "Mixed per source",
+   "commercial": "verify",
+   "updated": "2026-04",
+   "url": "https://huggingface.co/datasets/agarwalayushi/hinglish"
+  },
+  {
+   "name": "E-commerce customer support Hinglish",
+   "org": "HumynLabs",
+   "cases": [
+    "3",
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 1,
+   "langs": "Hinglish",
+   "size": "under 1K clips",
+   "speakers": "few",
+   "what": "Customer-support calls, voice-agent style",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025-07",
+   "url": "https://huggingface.co/datasets/HumynLabs/e-commerce-customersupport-hinglish-audio"
+  },
+  {
+   "name": "Svarah",
+   "org": "AI4Bharat",
+   "cases": [
+    "4"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "Indian-accented English",
+   "size": "9.6 h",
+   "speakers": "117",
+   "what": "Evaluation set for Indian English accents",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025-03-10",
+   "url": "https://huggingface.co/datasets/ai4bharat/Svarah"
+  },
+  {
+   "name": "Lahaja",
+   "org": "AI4Bharat",
+   "cases": [
+    "4"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "Hindi, many accents",
+   "size": "~12.5 h",
+   "speakers": "many",
+   "what": "Evaluation set for accent robustness",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025-03-07",
+   "url": "https://huggingface.co/datasets/ai4bharat/Lahaja"
+  },
+  {
+   "name": "projectkaira Pretraining-V1",
+   "org": "projectkaira",
+   "cases": [
+    "2",
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "58+ languages incl. Indian",
+   "size": "26,885+ h, 14.1M clips",
+   "speakers": "many",
+   "what": "One loader over 17 sources (SYSPIN, Rasa, IV-R, Kathbath, IndicTTS...); includes some NC-derived subsets",
+   "licence": "Inherits each source",
+   "commercial": "verify",
+   "updated": "2026-08-02",
+   "url": "https://huggingface.co/datasets/projectkaira/Pretraining-V1"
+  },
+  {
+   "name": "Parler-TTS annotated sets",
+   "org": "Hugging Face",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "MLS-English ~45k h plus LibriTTS-R",
+   "speakers": "many",
+   "what": "Data-Speech measurements (rate, pitch, SNR, reverb) and captions",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2024-08",
+   "url": "https://huggingface.co/datasets/parler-tts/libritts-r-filtered-speaker-descriptions"
+  },
+  {
+   "name": "LibriTTS-P",
+   "org": "LINE",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "585 h",
+   "speakers": "2,456",
+   "what": "Style keys (pitch, speed, loudness) plus human speaker descriptions",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2024-06-13",
+   "url": "https://github.com/line/LibriTTS-P"
+  },
+  {
+   "name": "GLOBE-annotated",
+   "org": "AI4Bharat",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English (accents)",
+   "size": "100K to 1M rows",
+   "speakers": "many",
+   "what": "Indic Parler's caption set: full, short and partially masked captions, MOS",
+   "licence": "No licence tag",
+   "commercial": "verify",
+   "updated": "2024-10-31",
+   "url": "https://huggingface.co/datasets/ai4b-hf/GLOBE-annotated"
+  },
+  {
+   "name": "RASMALAI",
+   "org": "AI4Bharat",
+   "cases": [
+    "3",
+    "4"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "23 Indian languages plus English",
+   "size": "13,000 h, 24M captions",
+   "speakers": "named speakers",
+   "what": "Captions in three granularities, translated into native languages",
+   "licence": "Paper CC-BY; data release not found",
+   "commercial": "verify",
+   "updated": "2025-05",
+   "url": "https://arxiv.org/abs/2505.18609"
+  },
+  {
+   "name": "CREMA-D",
+   "org": "CheyneyComputerScience",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "7,442 clips",
+   "speakers": "91 actors",
+   "what": "Six emotions at four intensity levels with crowd ratings; not studio TTS quality",
+   "licence": "ODbL 1.0",
+   "commercial": "yes",
+   "updated": "2025-03-21",
+   "url": "https://github.com/CheyneyComputerScience/CREMA-D"
+  },
+  {
+   "name": "VocalSound",
+   "org": "Yuan Gong",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "Language-free",
+   "size": "21,024 clips",
+   "speakers": "3,365",
+   "what": "Isolated laughter, sighs, coughs, throat clearing, sneezes, sniffs",
+   "licence": "CC-BY-SA-4.0",
+   "commercial": "yes",
+   "updated": "2022",
+   "url": "https://github.com/YuanGongND/vocalsound"
+  },
+  {
+   "name": "DisfluencySpeech",
+   "org": "AMAAI Lab",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "~10 h",
+   "speakers": "1",
+   "what": "Fillers and disfluencies with three transcript levels",
+   "licence": "Apache-2.0",
+   "commercial": "yes",
+   "updated": "2024-06-27",
+   "url": "https://huggingface.co/datasets/amaai-lab/DisfluencySpeech"
+  },
+  {
+   "name": "otoSpeech full-duplex 280h",
+   "org": "otoearth",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English (incl. Indian accents)",
+   "size": "~280 h",
+   "speakers": "2 per conversation",
+   "what": "Full-duplex conversation: overlaps, interruptions, laughter",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2026-02-06",
+   "url": "https://huggingface.co/datasets/otoearth/otoSpeech-full-duplex-280h"
+  },
+  {
+   "name": "AppTek call-center dialogues",
+   "org": "AppTek",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English, multi-accent",
+   "size": "128.6 h",
+   "speakers": "many",
+   "what": "Service-domain calls, split channel",
+   "licence": "CC-BY-SA-4.0",
+   "commercial": "yes",
+   "updated": "2026-08-25",
+   "url": "https://huggingface.co/datasets/apptek-com/apptek_callcenter_dialogues"
+  },
+  {
+   "name": "Open Yap 1K",
+   "org": "TheAgenticDataCompany",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "sample 8.9 h; full 1,000 h on request",
+   "speakers": "many",
+   "what": "Full-duplex dual-channel conversation, 48 kHz",
+   "licence": "Sample CC-BY-4.0; full set under a commercial-use data agreement",
+   "commercial": "yes",
+   "updated": "2026-09-06",
+   "url": "https://huggingface.co/datasets/TheAgenticDataCompany/open-yap-1k"
+  },
+  {
+   "name": "ESD",
+   "org": "NUS",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English, Chinese",
+   "size": "~29 h, 35,000 utterances",
+   "speakers": "20",
+   "what": "Parallel emotional speech, five emotions",
+   "licence": "Research only (signed agreement), despite an MIT repo tag",
+   "commercial": "no",
+   "updated": "2022-01-06",
+   "url": "https://github.com/HLTSingapore/Emotional-Speech-Data"
+  },
+  {
+   "name": "ParaSpeechCaps",
+   "org": "ajd12342",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "342 h human + 2,427 h auto",
+   "speakers": "many",
+   "what": "59 rich style tags with captions (audio pulled from sources)",
+   "licence": "CC-BY-NC-SA-4.0",
+   "commercial": "no",
+   "updated": "2026-04-06",
+   "url": "https://huggingface.co/datasets/ajd12342/paraspeechcaps"
+  },
+  {
+   "name": "CapSpeech",
+   "org": "OpenSound",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "10M+ machine + 0.36M human pairs",
+   "speakers": "many",
+   "what": "Style captions, sound events, agent-style AgentDB subset",
+   "licence": "CC-BY-NC-4.0",
+   "commercial": "no",
+   "updated": "2025-07-28",
+   "url": "https://huggingface.co/datasets/OpenSound/CapSpeech"
+  },
+  {
+   "name": "SpeechCraft",
+   "org": "THU",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "Chinese, English",
+   "size": "~2,150 h",
+   "speakers": "many",
+   "what": "Captions with gender, age, pitch, speed, volume, emotion",
+   "licence": "Non-commercial research",
+   "commercial": "no",
+   "updated": "2026-02-28",
+   "url": "https://github.com/thuhcsi/SpeechCraft"
+  },
+  {
+   "name": "NonverbalTTS",
+   "org": "deepvk",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "17 h",
+   "speakers": "2,296",
+   "what": "Ten non-verbal sounds marked inline, eight emotions",
+   "licence": "Apache-2.0 tag, but sources are VoxCeleb and Expresso (NC)",
+   "commercial": "verify",
+   "updated": "2025-10-04",
+   "url": "https://huggingface.co/datasets/deepvk/NonverbalTTS"
+  },
+  {
+   "name": "NonVerbalSpeech-38K",
+   "org": "nonverbalspeech",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "Chinese, English",
+   "size": "~131 h",
+   "speakers": "many",
+   "what": "Inline non-verbal tags with time regions",
+   "licence": "CC-BY-NC-4.0",
+   "commercial": "no",
+   "updated": "2025-12-10",
+   "url": "https://huggingface.co/datasets/nonverbalspeech/nonverbalspeech38k"
+  },
+  {
+   "name": "TextrolSpeech",
+   "org": "Zhejiang University",
+   "cases": [
+    "3"
+   ],
+   "en": 1,
+   "hi": 0,
+   "hinglish": 0,
+   "langs": "English",
+   "size": "330 h",
+   "speakers": "many",
+   "what": "Style prompts for gender, pitch, speed, energy, emotion",
+   "licence": "MIT, but inherits ESD research-only audio",
+   "commercial": "no",
+   "updated": "2024-11-22",
+   "url": "https://github.com/jishengpeng/TextrolSpeech"
+  },
+  {
+   "name": "SpeechArenaBench",
+   "org": "AI4Bharat",
+   "cases": [
+    "eval"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 1,
+   "langs": "10 Indian languages incl. Hindi, plus code-mixing",
+   "size": "5,357 sentences, 120K+ judgments",
+   "speakers": "1,900+ raters",
+   "what": "Human preference for Indian-language TTS (evaluation)",
+   "licence": "MIT",
+   "commercial": "yes",
+   "updated": "2026-06-19",
+   "url": "https://huggingface.co/datasets/ai4bharat/SpeechArenaBench"
+  },
+  {
+   "name": "MANGO",
+   "org": "AI4Bharat",
+   "cases": [
+    "eval"
+   ],
+   "en": 1,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "Hindi, Tamil, English",
+   "size": "10K to 100K ratings",
+   "speakers": "raters",
+   "what": "MUSHRA listening-test ratings and protocol",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2025-05",
+   "url": "https://huggingface.co/datasets/ai4bharat/MANGO"
+  },
+  {
+   "name": "indic-diarbench",
+   "org": "Sarvam AI",
+   "cases": [
+    "eval"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "22 Indian languages",
+   "size": "~108 h",
+   "speakers": "many",
+   "what": "Conversational multi-speaker speech with corrected transcripts",
+   "licence": "CC-BY-4.0",
+   "commercial": "yes",
+   "updated": "2026-08-11",
+   "url": "https://huggingface.co/datasets/sarvamai/indic-diarbench"
+  },
+  {
+   "name": "IndicSynth",
+   "org": "vdivyasharma",
+   "cases": [
+    "none"
+   ],
+   "en": 0,
+   "hi": 1,
+   "hinglish": 0,
+   "langs": "12 Indian languages",
+   "size": "4,000+ h",
+   "speakers": "synthetic",
+   "what": "Synthetic speech for deepfake detection; do not train TTS on it",
+   "licence": "CC-BY-NC-4.0",
+   "commercial": "no",
+   "updated": "2026-01",
+   "url": "https://huggingface.co/datasets/vdivyasharma/IndicSynth"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "note": "Provider Voice: each model speaks its own voices (92 models, top is Cartesia Sonic 3.6 at 1279). Controlled Voice: every model clones the same 8 voices, so voice casting cannot flatter anyone (top is Inworld Realtime TTS-2 at 1142). Zonos-v0.1 appears fixed at 1000 as an anchor. Qwen3-TTS, CosyVoice 3, VoxCPM2, MOSS-TTS, dots.tts and PocketTTS are not on either board yet; Alibaba's hosted Qwen-Audio-3.0-TTS-Plus is #3.",
+ "rows": [
+  [
+   "Breeze TTS 2",
+   "9",
+   "1205",
+   "14",
+   "1022"
+  ],
+  [
+   "Fish Audio S2 Pro",
+   "27",
+   "1122",
+   "19",
+   "1009"
+  ],
+  [
+   "OpenAudio S1 Mini",
+   "61",
+   "1041",
+   "18",
+   "1012"
+  ],
+  [
+   "Voxtral TTS",
+   "41",
+   "1078",
+   "20",
+   "1005"
+  ],
+  [
+   "Higgs Audio V3",
+   "64",
+   "1032",
+   "27",
+   "963"
+  ],
+  [
+   "Chatterbox",
+   "70",
+   "1023",
+   "32",
+   "934"
+  ],
+  [
+   "Step Audio EditX",
+   "36",
+   "1095",
+   null,
+   null
+  ],
+  [
+   "Magpie Multilingual 357M",
+   "48",
+   "1063",
+   null,
+   null
+  ],
+  [
+   "Kokoro 82M",
+   "49",
+   "1063",
+   null,
+   null
+  ],
+  [
+   "Maya1",
+   "60",
+   "1044",
+   null,
+   null
+  ],
+  [
+   "VibeVoice 1.5B",
+   "77",
+   "950",
+   null,
+   null
+  ],
+  [
+   "XTTS v2",
+   "84",
+   "916",
+   "35",
+   "842"
+  ]
+ ]
+}

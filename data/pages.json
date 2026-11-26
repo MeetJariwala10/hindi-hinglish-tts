@@ -1,0 +1,58 @@
+{
+  "models": {
+    "title": "Open models",
+    "count": "{n} models",
+    "help": "Every open-source or open-weight TTS model we could find that is actively used or recently released. Each was checked against its own documentation, not against reviews.",
+    "lead": "Every open text-to-speech model we found, checked against the same questions: does it stream, which languages does it speak, can you train it, and can you use it in a product? Filter to what you need, and click a row to see the evidence and links. For how to choose, read [chapter 2](#guide/models).",
+    "notes": ["Latency figures are reported by each model's authors on their own hardware, so they are not comparable from row to row. The only independent latency numbers are on the [Coval leaderboard](#leaderboards?v=coval), and those cover hosted APIs."]
+  },
+  "datasets": {
+    "title": "Speech datasets",
+    "count": "{n} datasets",
+    "help": "Every open, gated, request-only, licence-only and link-list speech dataset found for expressive, high-quality TTS in Hindi, English (global, Indian and Indian-accented) and Hinglish. Each record was checked on the dataset's own page or paper.",
+    "lead": "Each dataset is graded twice: for **audio quality**, from A (studio) to D (only good enough for speech recognition), and for **expressiveness**, meaning how much natural life the voices have. Access ranges from open downloads to signed licences. Sort by quality or hours, or start from the picks in [chapter 6](#guide/datasets).",
+    "notes": []
+  },
+  "providers": {
+    "title": "Closed-source providers",
+    "count": "{n} providers",
+    "help": "Commercial TTS vendors, researched from their own documentation, papers and engineering posts. Few disclose their architecture or training data.",
+    "lead": "The commercial voices you would compare an open model against, with what each one discloses about its architecture, streaming, latency, languages, cloning and price. [Chapter 4](#guide/closed-source) explains what to take from them.",
+    "notes": ["Almost every latency figure here is the vendor's own, and many exclude the network. The [Coval leaderboard](#leaderboards?v=coval) measures time to first audio independently for the vendors it covers."]
+  },
+  "tools": {
+    "title": "Tools and frameworks",
+    "count": "{n} tools",
+    "help": "Four catalogues: general frameworks and libraries, data curation pipelines, quality metrics and cleanup tools, and the training code for each model.",
+    "lead": "What trains, serves, cleans and measures TTS. **Frameworks** covers training toolkits, serving engines and voice-agent frameworks; **curation pipelines** turn raw audio into training data; **quality tools** score and repair audio; **training code** says where each model's fine-tuning script lives. Chapters [7](#guide/curation) and [8](#guide/fine-tuning) explain how to use them.",
+    "notes": []
+  },
+  "gpu": {
+    "title": "GPU sizing",
+    "count": "{n} models sized",
+    "help": "Where a model does not document a number, it is estimated from its size and marked Estimated. Rough rule: running needs about 2.6 GB per billion parameters plus the codec; LoRA fine-tuning about 1.3 to 1.6 times that; full fine-tuning with AdamW about 16 GB per billion parameters plus activations.",
+    "lead": "The smallest GPU that can **run** each model, **fine-tune it with LoRA**, and **fully fine-tune** it. Pick your GPU and every tier turns green if it fits or red if it does not. Click a row for the sources behind each number.",
+    "notes": []
+  },
+  "papers": {
+    "title": "Papers",
+    "count": "{n} papers",
+    "help": "Citation counts are from Semantic Scholar, read on 25 Sep 2026. Family codes: a AR mel plus vocoder, b NAR duration-predicted, c flow matching, d diffusion, e AR codec LM, f masked generative, g VITS-style, h state-space, i delayed streams, j vocoder.",
+    "lead": "The architecture papers behind today's models: the landmarks, the audio codecs they all depend on, and the 2025 to 2026 work. [Chapter 1](#guide/streaming) explains why the family a model belongs to decides whether it can stream.",
+    "notes": []
+  },
+  "benchmarks": {
+    "title": "Benchmarks",
+    "count": "{n} benchmarks",
+    "help": "Each benchmark was read from its paper or repository: what it measures, how it scores, whether it is still maintained, and what it will not tell you.",
+    "lead": "What each TTS benchmark measures and what it misses. [Chapter 10](#guide/measuring) explains which ones matter for a streaming voice agent and what you will have to measure yourself.",
+    "notes": ["Only one public benchmark measures streaming latency, Coval, and it measures hosted APIs over the network. Nothing compares open models self-hosted on the same hardware under load, so you will need your own test."]
+  },
+  "leaderboards": {
+    "title": "Leaderboards",
+    "count": "{n} boards",
+    "help": "Read on 25 Sep 2026. TTS Arena V2 and Artificial Analysis rank by human preference, EmergentTTS-Eval by judged hard cases, and Coval by measured latency.",
+    "lead": "Where open models land on the four public boards. They measure different things, so a model can top one and be absent from another. Only open-weight entries are listed.",
+    "notes": []
+  }
+}

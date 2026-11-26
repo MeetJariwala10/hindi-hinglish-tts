@@ -1,0 +1,10 @@
+# Local tool state: never published
+.claude/
+.gstack/
+**/.gstack/
+.DS_Store
+__pycache__/
+*.pyc
+
+# Published website output (scripts/publish.py); built and deployed by CI
+_site/

@@ -1,0 +1,252 @@
+[
+ {
+  "n": "Seed-TTS-Eval",
+  "o": "ByteDance",
+  "m": "Zero-shot cloning: intelligibility + speaker similarity",
+  "meth": "WER via Whisper-large-v3 (en) and Paraformer-zh (zh); SIM via WavLM-large finetuned for speaker verification",
+  "cov": "test-en (1,000 Common Voice) · test-zh (2,000 DiDiSpeech-2) · test-hard",
+  "res": "<strong>The default head-to-head</strong> in nearly every model card. Qwen3-TTS-1.7B 0.77 WER zh / 1.24 en · VoxCPM2 0.97 / 1.84 · Fun-CosyVoice3-RL 0.81 / 1.68 · Ming-omni-tts zh 0.83 · Higgs Audio v2 2.44 WER, 67.70 SIM. <strong>Near-saturated</strong>: gaps under 0.3 pt are noise, and SIM is only comparable with the exact WavLM-TDNN checkpoint",
+  "u": "https://github.com/BytedanceSpeech/seed-tts-eval",
+  "cat": "Cloning accuracy"
+ },
+ {
+  "n": "TTS Arena V2",
+  "o": "TTS-AGI (Hugging Face)",
+  "m": "Human preference — &ldquo;which voice sounds more human?&rdquo;",
+  "meth": "Bradley-Terry over blind pairwise votes, ranked by CI lower bound; &ge;100 votes to list; anti-fraud checks. Two vendors suspended for vote manipulation (U2-TTS Sep 2026, Vocu V3.0 Jul 2026)",
+  "cov": "English only · 41 listed models · ~17.3k battles · updated 2026-09-05",
+  "res": "Top: Aurora 1580, Inworld TTS MAX 1558. Best open weights: OpenAudio S2 1525 (#15). Open models sit ~100 points below #1",
+  "u": "https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2",
+  "cat": "Human preference"
+ },
+ {
+  "n": "Coval Voice AI Benchmarks",
+  "o": "Coval",
+  "m": "<strong>Streaming latency</strong>: time to first <em>audible</em> sample (TTFA), RTF, end-to-end latency, output WER",
+  "meth": "Runs every 30 min against ~40 hosted APIs from Coval's runners; clients pre-warmed, TLS excluded; median + p25&ndash;p99. Open-source runner (Apache-2.0)",
+  "cov": "30 customer-service prompts, SHA-pinned · also STT and speech-to-speech boards",
+  "res": "<strong>The only live cross-vendor latency leaderboard</strong> &mdash; but it measures vendor APIs over the network, not self-hosted models on common hardware, and has no concurrency sweep. Snapshot in Leaderboards below",
+  "u": "https://benchmarks.coval.ai",
+  "cat": "Latency"
+ },
+ {
+  "n": "EmergentTTS-Eval",
+  "o": "Boson AI · NeurIPS 2025 D&amp;B",
+  "m": "Hard cases: emotions, paralinguistics, foreign words, syntactic complexity, URLs/formulas, questions",
+  "meth": "Win-rate vs fixed baseline gpt-4o-mini-tts (Alloy), judged by an audio LLM (Gemini 2.5 Pro); plus WER (Whisper-v3-large) and MOS. <strong>Gemini Flash judges match Pro at 90.5% human Spearman</strong> &mdash; cheap to run",
+  "cov": "1,645 cases, English only · Apache-2.0 · repo updated 2025-12",
+  "res": "See the open-model leaderboard below. Higgs Audio v2 38.9% overall, 75.7% on Emotions; Chatterbox 24.5%; Kokoro 25.9%",
+  "u": "https://arxiv.org/abs/2505.23009",
+  "cat": "Expressive and control"
+ },
+ {
+  "n": "InstructTTSEval",
+  "o": "Fudan University",
+  "m": "Following natural-language style instructions",
+  "meth": "Three levels: APS (acoustic-parameter spec, 12 features), DSD (free-form description), RP (role-play). Binary per item, macro-averaged, Gemini 2.5 Pro judge; 79% human agreement",
+  "cov": "6,000 cases (1k × 3 tasks × en/zh) · dataset MIT",
+  "res": "<strong>What frontier labs actually publish.</strong> Qwen3-TTS-1.7B-VoiceDesign zh 85.2 / 81.1 / 65.1, en 82.9 / 82.4 / 68.4 · GPT-4o-mini-tts en 76.4 / 74.3 / 54.8 · also reported by VoxCPM2, FireRedTTS3, MiMo-Audio",
+  "u": "https://arxiv.org/abs/2506.16381",
+  "cat": "Expressive and control"
+ },
+ {
+  "n": "SpeechArenaBench",
+  "o": "AI4Bharat · Interspeech 2026",
+  "m": "<strong>Indic TTS human preference</strong> on six dimensions: intelligibility, expressiveness, voice quality, liveliness, hallucinations, noise",
+  "meth": "120,000+ pairwise judgments from 1,900+ native raters across 22 states, Bradley-Terry. Ships sentences, audio and raw judgments",
+  "cov": "10 languages (bn, gu, hi, kn, ml, mr, or, ta, te, ur) + code-mixing · 5,357 sentences · MIT, ungated",
+  "res": "Compares Gemini 2.5 Pro TTS, ElevenLabs v3, Sonic 3, Sarvam Bulbul v3, MiniMax 2.8 HD, GPT-4o-mini TTS, IndicF5. <strong>The credible Indic eval to anchor on</strong> &mdash; but no standing leaderboard",
+  "u": "https://huggingface.co/datasets/ai4bharat/SpeechArenaBench",
+  "cat": "Indic"
+ },
+ {
+  "n": "TTSDS",
+  "o": "Univ. of Edinburgh",
+  "m": "Distributional distance from real speech",
+  "meth": "Factors: speaker, intelligibility, prosody, generic, environment (excluded from mean by default)",
+  "cov": "14 languages (no Indic) · 35+ open systems",
+  "res": "<strong>Public leaderboard dormant</strong>: data last updated May 2025, ttsdsbenchmark.com no longer resolves. Code still maintained. EN top: MaskGCT 90.3, F5-TTS 89.6 &mdash; no 2026 models",
+  "u": "https://huggingface.co/spaces/ttsds/benchmark",
+  "cat": "Distributional"
+ },
+ {
+  "n": "TTSDS2",
+  "o": "Univ. of Edinburgh",
+  "m": "Successor metric for human-indistinguishable speech",
+  "meth": "Objective scores correlated with MOS across domains and languages",
+  "cov": "14 languages, 11,000+ ratings",
+  "res": "Only metric of 16 compared with Spearman &gt; 0.50 in every domain; shares TTSDS's dormant leaderboard",
+  "u": "https://arxiv.org/abs/2506.19441",
+  "cat": "Distributional"
+ },
+ {
+  "n": "Artificial Analysis Speech Arena",
+  "o": "Artificial Analysis",
+  "m": "Quality Elo, price per 1M chars, characters per second",
+  "meth": "Blind pairwise Elo. <strong>New Controlled-Voice board</strong>: every model clones the same 8 voices, isolating model quality from voice casting. Has an Open-Weights filter. Methodology page 404s",
+  "cov": "92 models, updated with Sept 2026 releases",
+  "res": "Top: Cartesia Sonic 3.6 1279. <strong>Best open weights: Breeze TTS 2 at #9</strong> (1205); Fish S2 Pro #27, Voxtral #41, Kokoro #49",
+  "u": "https://artificialanalysis.ai/text-to-speech",
+  "cat": "Human preference"
+ },
+ {
+  "n": "CV3-Eval",
+  "o": "Alibaba FunAudioLLM",
+  "m": "Multilingual zero-shot cloning, plus emotion cloning and instructed generation subsets",
+  "meth": "WER/CER + SIM per language; emotion subset drawn from EmoBox, instructed subset from Expresso (8 styles, 3,000 samples)",
+  "cov": "Multilingual; VoxCPM2 reports it across 11 languages",
+  "res": "The multilingual counterweight to Seed-TTS-eval's zh/en focus",
+  "u": "https://funaudiollm.github.io/cosyvoice3",
+  "cat": "Multilingual"
+ },
+ {
+  "n": "MiniMax Multilingual Test Set",
+  "o": "MiniMax",
+  "m": "Multilingual zero-shot cloning",
+  "meth": "WER + SIM; ASR per language chosen by each paper, so cross-paper numbers are only loosely comparable",
+  "cov": "24 languages &times; 100 sentences &times; 2 speakers &middot; <strong>only Indic language is Hindi</strong> &middot; CC-BY-SA-4.0",
+  "res": "Adopted by Qwen3-TTS and Fish S2 (best WER on 11/24, SIM on 17/24). dots.tts's 24 languages are this set",
+  "u": "https://huggingface.co/datasets/MiniMaxAI/TTS-Multilingual-Test-Set",
+  "cat": "Multilingual"
+ },
+ {
+  "n": "LibriSpeech-PC test-clean",
+  "o": "NVIDIA data · F5-TTS protocol",
+  "m": "English cross-sentence cloning",
+  "meth": "WER via (faster-)Whisper-large-v3, SIM-o via the Seed-TTS WavLM model; older papers used HuBERT-CTC so not comparable",
+  "cov": "1,127-utterance subset, 40 speakers",
+  "res": "Secondary English cloning benchmark, mostly academic flow-matching papers",
+  "u": "https://github.com/SWivid/F5-TTS/tree/main/src/f5_tts/eval",
+  "cat": "Cloning accuracy"
+ },
+ {
+  "n": "SALMon",
+  "o": "Hebrew Univ. of Jerusalem · ICASSP 2025",
+  "m": "Acoustic consistency and alignment in <em>speech language models</em>",
+  "meth": "Log-likelihood on 1,600 positive/negative pairs, no judge. <strong>Needs a model exposing likelihood over audio &mdash; cannot be run on a plain TTS model</strong>",
+  "cov": "8 tasks · CC-BY-NC-4.0",
+  "res": "Relevant only if you evaluate an audio LM / speech-to-speech model. Leaderboard live",
+  "u": "https://arxiv.org/abs/2409.07437",
+  "cat": "Expressive and control"
+ },
+ {
+  "n": "IndicVoices-R + IV-R Benchmark",
+  "o": "AI4Bharat · NeurIPS 2024 D&amp;B",
+  "m": "TTS-grade restored Indic speech + zero/few/many-shot speaker-generalisation benchmark",
+  "meth": "Noisy IndicVoices ASR audio restored with English-trained enhancement models",
+  "cov": "1,704 h, 10,496 speakers, 22 languages · CC BY 4.0 (gated) · last updated 2025-03",
+  "res": "Training base of IndicF5. Measures speaker generalisation, not quality",
+  "u": "https://arxiv.org/abs/2409.05356",
+  "cat": "Indic"
+ },
+ {
+  "n": "LIMMITS",
+  "o": "IISc SPIRE Lab (SYSPIN)",
+  "m": "Indic multi-speaker TTS challenge; the 2025 edition was specifically <em>streaming TTS with neural codecs</em>",
+  "meth": "Subjective naturalness + speaker similarity per track",
+  "cov": "'23 mr/hi/te · '24 + voice cloning · '25 en-IN, kn, Bhojpuri, gu",
+  "res": "<strong>Discontinued</strong> &mdash; last results Dec 2024, absent from ICASSP 2026",
+  "u": "https://sites.google.com/view/limmits25",
+  "cat": "Indic"
+ },
+ {
+  "n": "Bhashini / ULCA",
+  "o": "MeitY, Govt. of India",
+  "m": "National language platform: model registry + benchmark registry",
+  "meth": "Queried the live ULCA API",
+  "cov": "74 TTS models registered",
+  "res": "<strong>Zero TTS benchmarks registered</strong> (vs 127 ASR, 271 translation). There is no government TTS leaderboard",
+  "u": "https://github.com/bhashini-dibd/ulca",
+  "cat": "Indic"
+ },
+ {
+  "n": "IndicEmo · nova-bench",
+  "o": "Rumik AI (vendor)",
+  "m": "Code-switched Indic expressiveness · non-verbal tag adherence (English only)",
+  "meth": "LLM-judge rubric (IndicEmo); ASR + Gemini verifier (NoVA)",
+  "cov": "100 and 149 prompts · Apache-2.0 · released Sep 2026",
+  "res": "Self-reported by the vendor alongside its own model; weeks old, unreplicated. Cite with that caveat",
+  "u": "https://github.com/ira-rumik/IndicEmo",
+  "cat": "Indic"
+ },
+ {
+  "n": "Expressive corpora: EmoBox · ESD · Expresso · TextrolSpeech",
+  "o": "SJTU / NUS / Meta / Zhejiang",
+  "m": "Datasets and toolkits used <em>inside</em> expressive-TTS evals, not benchmarks with a score",
+  "meth": "You supply the metric (emotion classifier accuracy, WER, SIM, MOS)",
+  "cov": "EmoBox 32 corpora / 294 h · ESD 35k utt · Expresso 40 h · TextrolSpeech 330 h",
+  "res": "Licence traps: <strong>ESD is research-only</strong> despite an MIT repo tag; Expresso is CC-BY-NC",
+  "u": "https://github.com/emo-box/EmoBox",
+  "cat": "Expressive and control"
+ },
+ {
+  "n": "Vox-Profile",
+  "o": "USC + JHU",
+  "m": "Speaker-trait profiling: age, sex, accent, voice quality, emotion, fluency",
+  "meth": "13 released trait classifiers; integrated in the VERSA-v2 eval toolkit",
+  "cov": "15+ corpora · repo active 2026-02",
+  "res": "Useful for checking whether cloned or adapted voices keep accent and age",
+  "u": "https://arxiv.org/abs/2505.14648",
+  "cat": "Expressive and control"
+ },
+ {
+  "n": "MOS predictors + VERSA",
+  "o": "various",
+  "m": "Automatic naturalness scores without listeners",
+  "meth": "UTMOS / UTMOSv2 are the default reference-free MOS proxies; DNSMOS as a noise check. Run them through <strong>VERSA</strong> (CMU, 90+ metrics, active Sept 2026)",
+  "cov": "Secondary metric in most papers",
+  "res": "Saturate on near-human systems &mdash; smoke test, not a ranking. SQuId (Google) has no public weights",
+  "u": "https://github.com/wavlab-speech/versa",
+  "cat": "Quality tooling"
+ },
+ {
+  "n": "Voice Arena",
+  "o": "voicearena.com",
+  "m": "Human preference with native raters per language",
+  "meth": "Bradley-Terry with bootstrap CIs; 100&ndash;200 native raters per language, comprehension checks",
+  "cov": "US English, <strong>Hindi</strong>, Japanese, Portuguese, Arabic, Vietnamese &middot; 9 systems",
+  "res": "Young and low-adoption, but one of the few arenas with Hindi. Latency listed as &ldquo;coming soon&rdquo;",
+  "u": "https://voicearena.com/tts-methodology",
+  "cat": "Human preference"
+ },
+ {
+  "n": "VoxServe",
+  "o": "academic serving paper (2026)",
+  "m": "TTFA, throughput and streaming viability vs request rate",
+  "meth": "Open models served on a single H100 (CosyVoice 2, Orpheus 3B, Step-Audio 2)",
+  "cov": "One paper, not a maintained leaderboard",
+  "res": "Closest thing to a common-hardware open-model streaming benchmark &mdash; a good template for your own harness. Numbers not independently verified",
+  "u": "https://arxiv.org/abs/2602.00269",
+  "cat": "Latency"
+ },
+ {
+  "n": "VoiceMOS Challenge",
+  "o": "NII / Nagoya / Academia Sinica",
+  "m": "Validating automatic MOS predictors, not ranking TTS models",
+  "meth": "LCC / SRCC / KTAU vs human ratings",
+  "cov": "Annual since 2022; <strong>2026 edition</strong> has emotional-TTS and accented-TTS tracks",
+  "res": "Where UTMOS and UTMOSv2 came from. Alive",
+  "u": "https://sites.google.com/view/voicemos-challenge",
+  "cat": "Quality tooling"
+ },
+ {
+  "n": "Blizzard Challenge",
+  "o": "SynSIG / CSTR Edinburgh",
+  "m": "Large human listening tests on a common corpus",
+  "meth": "Naturalness MOS, speaker similarity, intelligibility",
+  "cov": "Since 2005; 2025 Bildts (7 teams); 2027 Brazilian Portuguese announced",
+  "res": "Alive but niche &mdash; frontier labs don't enter. Not useful for model selection",
+  "u": "https://www.cstr.ed.ac.uk/projects/blizzard/",
+  "cat": "Classic"
+ },
+ {
+  "n": "Codec-SUPERB &middot; DASB &middot; ESPnet-Codec",
+  "o": "NTU / SpeechBrain / CMU",
+  "m": "Whether audio codecs and tokenizers preserve content, speaker and emotion",
+  "meth": "Resynthesis metrics + downstream tasks on resynthesized audio",
+  "cov": "Codec comparisons (EnCodec, DAC, Mimi, SpeechTokenizer&hellip;)",
+  "res": "Only relevant if you pick or train a codec yourself. DASB semi-dormant",
+  "u": "https://github.com/voidful/Codec-SUPERB",
+  "cat": "Codec"
+ }
+]

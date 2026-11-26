@@ -1,0 +1,23 @@
+# Runs on every push and pull request: the guide must build, pass its checks and pass its tests.
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # full history, so build dates come from git
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python3 -m unittest discover -s scripts -p "test_*.py"
+      - name: Checks (links, copy rules, records, secrets, data.js up to date)
+        run: python3 scripts/check.py
+      - name: Publish dry run (static pages build and link check)
+        run: python3 scripts/publish.py --out _site

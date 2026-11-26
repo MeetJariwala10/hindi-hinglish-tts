@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Hindi &amp; Hinglish TTS Guide. The text lives in ../guide (Markdown) and ../data; scripts/build.py turns them into data.js.
+     Works opened straight from disk (file://) and on any static host. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindi &amp; Hinglish TTS Guide</title>
+<meta name="description" content="Choose, train and ship open-source streaming text-to-speech for Hindi, Hinglish and English: models, datasets, GPU sizing, data curation, serving and evaluation.">
+<script>try { var t = localStorage.getItem("tts-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="stylesheet" href="styles.css">
+<script src="data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/records.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#guide">Hindi &amp; Hinglish TTS Guide</a>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <div class="top-right">
+      <span class="fresh" id="fresh" tabindex="0"></span>
+      <details class="more" id="more">
+        <summary>More</summary>
+        <div class="more-menu" id="more-menu"></div>
+      </details>
+      <button type="button" class="theme" id="themeBtn">Auto</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1"></main>
+<footer class="wrap foot" id="foot">
+  <p>Hindi &amp; Hinglish TTS Guide. Code under the MIT licence; text and data under CC BY 4.0. Every fact links to its source; if one is wrong, please open an issue.</p>
+</footer>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<dialog id="find" class="search" aria-label="Search">
+  <input id="find-q" type="search" placeholder="Search chapters, models, datasets, providers, tools, papers" aria-label="Search everything" autocomplete="off">
+  <ul class="hits" id="find-hits"></ul>
+</dialog>
+</body>
+</html>

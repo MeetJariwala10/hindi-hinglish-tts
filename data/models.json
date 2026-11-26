@@ -1,0 +1,2722 @@
+[
+ {
+  "n": "Qwen3-TTS",
+  "o": "Alibaba / Qwen",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "0.6B &amp; 1.7B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "10 — zh, en, ja, ko, de, fr, ru, pt, es, it",
+  "indic": 0,
+  "s": "native",
+  "sd": "Dual-track hybrid streaming; first audio packet after a single character of input",
+  "lat": "97 ms end-to-end",
+  "latd": "publisher-reported",
+  "clone": 1,
+  "cl": "3-sec clone (Base)",
+  "ctrl": "Natural-language instructions: timbre, emotion, prosody. VoiceDesign variant for novel voices",
+  "train": 1,
+  "tr": "Official Qwen3-TTS-Finetuning; community LoRAs exist for Uyghur, Korean, Indonesian, Sundanese, Arabic",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
+   ],
+   [
+    "GH",
+    "https://github.com/QwenLM/Qwen3-TTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2601.15621"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "MOSS-TTS-Realtime",
+  "o": "OpenMOSS",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "1.7B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "20 — incl. de, es, fr, ja, ko, ru, ar, fa, tr. <em>No Hindi in this variant</em>",
+  "indic": 0,
+  "s": "native",
+  "sd": "Context-aware multi-turn streaming; conditions on dialogue history (text + prior user acoustics)",
+  "lat": "180 ms TTFB (after warm-up) · RTF 0.51",
+  "latd": "377 ms end-to-end paired with Qwen3.5-9B",
+  "clone": 1,
+  "cl": "Yes, multi-turn consistent",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Per-architecture finetuning tutorials; community Norwegian LoRA + Hebrew realtime variant on the Hub",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Realtime"
+   ],
+   [
+    "GH",
+    "https://github.com/OpenMOSS/MOSS-TTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2602.10934"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "MOSS-TTS v1.5",
+  "o": "OpenMOSS",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "8B (4B local-transformer variant)",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "31 — incl. <strong>Hindi</strong>, Cantonese, Swahili, Thai, Tagalog",
+  "indic": 1,
+  "s": "partial",
+  "sd": "Family ships a streaming architecture, but v1.5 is the non-realtime line; TTFB is published only for Realtime",
+  "lat": "Not published for v1.5",
+  "latd": "",
+  "clone": 1,
+  "cl": "Yes",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Finetuning tutorials per architecture (MossTTSDelay / MossTTSLocal)",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5"
+   ],
+   [
+    "GH",
+    "https://github.com/OpenMOSS/MOSS-TTS"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Fun-CosyVoice 3 / CosyVoice 2",
+  "o": "Alibaba FunAudioLLM",
+  "a": "AR LM + causal flow",
+  "ac": "can",
+  "p": "0.5B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "9 + 18 Chinese dialects",
+  "indic": 0,
+  "s": "native",
+  "sd": "Bidirectional: text-in streaming <em>and</em> audio-out streaming; chunk-aware causal flow matching, KV cache + SDPA",
+  "lat": "150 ms",
+  "latd": "publisher-reported",
+  "clone": 1,
+  "cl": "Zero-shot, cross-lingual",
+  "ctrl": "Emotion, speed, volume, language and dialect instructions; pinyin + CMU phoneme inpainting",
+  "train": 1,
+  "tr": "Full training + inference scripts, RL checkpoint, GRPO support",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512"
+   ],
+   [
+    "GH",
+    "https://github.com/FunAudioLLM/CosyVoice"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2412.10117"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "VoxCPM2",
+  "o": "OpenBMB",
+  "a": "Tokenizer-free local diffusion",
+  "ac": "can",
+  "p": "2B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "30 + 9 Chinese dialects — incl. <strong>Hindi</strong>, Arabic, Thai, Vietnamese, Swahili",
+  "indic": 1,
+  "s": "native",
+  "sd": "<code>generate_streaming()</code> yields audio chunks; 48 kHz output",
+  "lat": "RTF ~0.3 (RTX 4090) · ~0.13 with Nano-vLLM",
+  "latd": "no first-packet figure published",
+  "clone": 1,
+  "cl": "Three modes: basic, controllable, transcript-guided",
+  "ctrl": "Parenthetical style text, e.g. <code>(slightly faster, cheerful tone)</code>",
+  "train": 1,
+  "tr": "LoRA + full SFT, documented from 5–10 min of audio; LoRA WebUI included",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/openbmb/VoxCPM2"
+   ],
+   [
+    "GH",
+    "https://github.com/OpenBMB/VoxCPM"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2509.24650"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "FireRedTTS-2",
+  "o": "FireRedTeam",
+  "a": "AR LM + causal flow",
+  "ac": "can",
+  "p": "—",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "7 — en, zh, ja, ko, fr, de, ru + code-switching",
+  "indic": 0,
+  "s": "native",
+  "sd": "12.5 Hz streaming speech tokenizer, sentence-by-sentence generation",
+  "lat": "140 ms first packet (L20 GPU)",
+  "latd": "14 GB VRAM, 9 GB in bf16",
+  "clone": 1,
+  "cl": "Zero-shot (academic-research disclaimer)",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Finetuning code + tutorials (LJSpeech recipe)",
+  "l": [
+   [
+    "GH",
+    "https://github.com/FireRedTeam/FireRedTTS2"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2509.02020"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Orpheus TTS",
+  "o": "Canopy Labs",
+  "a": "AR codec LM (SNAC)",
+  "ac": "can",
+  "p": "3B (Llama-3.2-3B)",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English; multilingual research preview = 7 pretrained/finetuned pairs",
+  "indic": 0,
+  "s": "native",
+  "sd": "Streaming via vLLM",
+  "lat": "~200 ms · ~100 ms with input streaming",
+  "latd": "publisher-reported",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Emotion + intonation tags",
+  "train": 1,
+  "tr": "<code>finetune/train.py</code> (≈50–300 examples/speaker) plus pretraining docs",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/canopylabs/orpheus-3b-0.1-ft"
+   ],
+   [
+    "GH",
+    "https://github.com/canopyai/Orpheus-TTS"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "OpenAudio S2-Pro",
+  "o": "Fish Audio",
+  "a": "DualAR codec LM",
+  "ac": "can",
+  "p": "5B (4B slow AR + 400M fast AR)",
+  "lic": "Fish Audio Research Licence",
+  "comm": 0,
+  "lang": "80+ — tiered; incl. Hindi, Tamil, Bengali, Urdu",
+  "indic": 1,
+  "s": "native",
+  "sd": "SGLang-native: continuous batching, paged KV cache, CUDA graph, RadixAttention prefix caching",
+  "lat": "TTFA ~100 ms · RTF 0.195 · 3,000+ tokens/s (1× H200)",
+  "latd": "publisher-reported",
+  "clone": 1,
+  "cl": "Yes",
+  "ctrl": "15,000+ inline tags, e.g. <code>[whisper in small voice]</code>, <code>[pitch up]</code>",
+  "train": 1,
+  "tr": "Finetuning code in fish-speech repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/fishaudio/s2-pro"
+   ],
+   [
+    "GH",
+    "https://github.com/fishaudio/fish-speech"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2603.08823"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Higgs TTS 3",
+  "o": "Boson AI",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "~4B AR decoder",
+  "lic": "Boson Research &amp; Non-Commercial",
+  "comm": 0,
+  "lang": "102 — 85 under 5% WER/CER; incl. Hindi, Bengali, Gujarati, Assamese",
+  "indic": 1,
+  "s": "native",
+  "sd": "Server-sent events; base64 WAV chunks emitted as the vocoder produces them",
+  "lat": "617–1079 ms mean by concurrency · RTF 0.147–0.262 · 14.74 req/s @16 concurrent (H100)",
+  "latd": "the only concurrency sweep published by any model here",
+  "clone": 1,
+  "cl": "Zero-shot; reference transcript improves fidelity",
+  "ctrl": "21 emotion tags, 3 style, 4 speed levels, pitch, pause, 9 SFX — <code>&lt;|category:value|&gt;</code>",
+  "train": 0,
+  "tr": "<strong>None</strong> — weights only, explicitly no training code",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/bosonai/higgs-tts-3-4b"
+   ],
+   [
+    "GH",
+    "https://github.com/boson-ai/higgs-audio"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "VibeVoice-Realtime",
+  "o": "Microsoft",
+  "a": "LLM + next-token diffusion",
+  "ac": "can",
+  "p": "0.5B",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "English only (9 more present but unsupported)",
+  "indic": 0,
+  "s": "native",
+  "sd": "Streaming <em>text input</em>; interleaved windowed design encodes incoming text while diffusion continues from prior context",
+  "lat": "~300 ms to first audible speech",
+  "latd": "hardware-dependent",
+  "clone": 0,
+  "cl": "<strong>No</strong> — single speaker only",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Code on GitHub",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/microsoft/VibeVoice-Realtime-0.5B"
+   ],
+   [
+    "GH",
+    "https://github.com/microsoft/VibeVoice"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2508.19205"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "Kyutai TTS",
+  "o": "Kyutai",
+  "a": "Delayed streams",
+  "ac": "can",
+  "p": "1.8B (1B backbone + 600M depth)",
+  "lic": "CC-BY-4.0",
+  "comm": 1,
+  "lang": "2 — English, French only",
+  "indic": 0,
+  "s": "native",
+  "sd": "Delayed streams modeling: audio shifted 16 steps (1.28 s) behind text; starts output after the first few words",
+  "lat": "75× real-time throughput per compute unit",
+  "latd": "no TTFB published",
+  "clone": 1,
+  "cl": "Restricted by design to pre-computed voice embeddings",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Training code in delayed-streams-modeling repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/kyutai/tts-1.6b-en_fr"
+   ],
+   [
+    "GH",
+    "https://github.com/kyutai-labs/delayed-streams-modeling"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2509.08753"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "Voxtral-4B-TTS",
+  "o": "Mistral AI",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "4B",
+  "lic": "CC-BY-NC-4.0",
+  "comm": 0,
+  "lang": "9 — en, fr, es, pt, it, nl, de, ar, <strong>hi</strong>",
+  "indic": 1,
+  "s": "native",
+  "sd": "Streaming and batch inference; served via vllm-omni",
+  "lat": "70 ms @ concurrency 1 (RTF 0.103) · 331 ms @ concurrency 16 (RTF 0.237)",
+  "latd": "publisher-reported",
+  "clone": 1,
+  "cl": "20 preset voices + adaptation to new voices",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Not indicated",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/mistralai/Voxtral-4B-TTS-2603"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2603.25551"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "Breeze-TTS-2",
+  "o": "BreezeBlue",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "3B",
+  "lic": "BreezeBlue Research &amp; NC (code Apache-2.0)",
+  "comm": 0,
+  "lang": "2 — English, Chinese",
+  "indic": 0,
+  "s": "native",
+  "sd": "Streaming API",
+  "lat": "<strong>Under 40 ms TTFA</strong> · RTF 0.32 (~3.1× real time, H100)",
+  "latd": "lowest published TTFA in this survey",
+  "clone": 1,
+  "cl": "Reference audio + exact transcript",
+  "ctrl": "Voice Direction for tone/emotion/pace; inline vocal events",
+  "train": 0,
+  "tr": "Not mentioned",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/BreezeBlue/Breeze-TTS-2"
+   ],
+   [
+    "GH",
+    "https://github.com/breezeblue-ai/breeze-tts"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "Maya1",
+  "o": "Maya Research",
+  "a": "AR codec LM (SNAC)",
+  "ac": "can",
+  "p": "3B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English + multi-accent",
+  "indic": 0,
+  "s": "native",
+  "sd": "SNAC neural codec (~0.98 kbps); <code>vllm_streaming_inference.py</code> shipped",
+  "lat": "Sub-100 ms with vLLM",
+  "latd": "publisher-reported",
+  "clone": 0,
+  "cl": "Voice <em>design</em> by description, not cloning",
+  "ctrl": "Natural-language voice description + 20&plus; inline emotion tags (laugh, sigh, whisper, cry, gasp)",
+  "train": 0,
+  "tr": "Architecture supports finetuning on custom datasets",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/maya-research/maya1"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "XTTS-v2",
+  "o": "Coqui",
+  "a": "AR GPT + VQ-VAE + HiFi-GAN",
+  "ac": "can",
+  "p": "—",
+  "lic": "Coqui Public Model Licence (non-commercial)",
+  "comm": 0,
+  "lang": "17 — incl. <strong>Hindi</strong>, ar, zh, ja, ko, tr, ru",
+  "indic": 1,
+  "s": "native",
+  "sd": "Docs state streaming inference with sub-200 ms latency",
+  "lat": "&lt; 200 ms",
+  "latd": "publisher-reported",
+  "clone": 1,
+  "cl": "6-second clip; cross-language; emotion/style transfer by cloning",
+  "ctrl": "<code>speed</code> parameter (artefacts far from 1.0)",
+  "train": 1,
+  "tr": "GPT-encoder training + Gradio finetuning demo. Upstream repo archived — use the idiap fork",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/coqui/XTTS-v2"
+   ],
+   [
+    "Docs",
+    "https://docs.coqui.ai/en/latest/models/xtts.html"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Marvis-TTS",
+  "o": "Marvis Labs",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "600M (250M backbone + 60M decoder)",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English; de, pt, fr, zh announced",
+  "indic": 0,
+  "s": "native",
+  "sd": "Streams audio chunks as text is processed",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "10-second reference audio",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Repo + training config; no explicit finetune guide",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Marvis-AI/marvis-tts-250m-v0.1"
+   ],
+   [
+    "GH",
+    "https://github.com/Marvis-Labs/marvis-tts"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Step-Audio 2",
+  "o": "StepFun",
+  "a": "Audio LLM",
+  "ac": "can",
+  "p": "—",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "en, zh, yue, ja, ar",
+  "indic": 0,
+  "s": "native",
+  "sd": "vLLM backend streaming — <code>examples-vllm-stream.py</code>",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Timbre switching via multimodal RAG",
+  "ctrl": "Paralinguistic analysis; speed/emotion/style evaluated but no documented user controls",
+  "train": 0,
+  "tr": "<strong>Inference only</strong>",
+  "l": [
+   [
+    "GH",
+    "https://github.com/stepfun-ai/Step-Audio2"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2507.16632"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "NeuTTS Air",
+  "o": "Neuphonic",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "0.7B (Qwen 0.5B backbone)",
+  "lic": "Apache-2.0 (Nano/2E: NeuTTS Open Licence)",
+  "comm": 1,
+  "lang": "en, es, de, fr (model-dependent)",
+  "indic": 0,
+  "s": "partial",
+  "sd": "Streaming available on the <strong>GGUF backbone only</strong>",
+  "lat": "Real-time on mid-range devices · 20 tok/s on Galaxy A25 CPU",
+  "latd": "on-device oriented",
+  "clone": 1,
+  "cl": "3 seconds of audio",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Finetuning script + TRAINING.md",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/neuphonic/neutts-air"
+   ],
+   [
+    "GH",
+    "https://github.com/neuphonic/neutts-air"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "X2Streaming-TTS",
+  "o": "X Square Robot",
+  "a": "AR codec LM",
+  "ac": "can",
+  "p": "2B (1.7B talker + code predictor)",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "Mandarin primary, English secondary",
+  "indic": 0,
+  "s": "native",
+  "sd": "Token-level streaming on TensorRT via Qwen3TTS-Streaming; adds causal commitment + causal speech-state inheritance to reduce streaming hallucination",
+  "lat": "Not published",
+  "latd": "released 10 Sep 2026",
+  "clone": 0,
+  "cl": "<strong>No</strong> — single baked-in speaker",
+  "ctrl": "Instruct control supported by architecture, untrained for this voice",
+  "train": 0,
+  "tr": "Training described, no code repo linked",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/x-square-robot/X2Streaming-TTS-1.7B"
+   ],
+   [
+    "GH",
+    "https://github.com/X-Square-Robot/X2Streaming-TTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2608.18661"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "Parler-TTS",
+  "o": "Hugging Face",
+  "a": "AR codec LM (DAC)",
+  "ac": "can",
+  "p": "880M mini / 2.3B large",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English (see Indic Parler for 21 more)",
+  "indic": 0,
+  "s": "partial",
+  "sd": "Inference guide covers streaming alongside SDPA and torch.compile; no latency published",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "No — description-driven voices",
+  "ctrl": "Description control: gender, speaking rate, pitch, reverberation",
+  "train": 1,
+  "tr": "Full training + finetuning code, single-speaker notebook",
+  "l": [
+   [
+    "GH",
+    "https://github.com/huggingface/parler-tts"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2402.01912"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Indic Parler-TTS",
+  "o": "AI4Bharat + Hugging Face",
+  "a": "AR codec LM (DAC)",
+  "ac": "can",
+  "p": "0.9B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "<strong>21 Indian languages</strong> + English — as, bn, brx, doi, gu, hi, kn, kok, mai, ml, mni, mr, ne, or, sa, sat, sd, ta, te, ur",
+  "indic": 1,
+  "s": "partial",
+  "sd": "Inherits Parler-TTS streaming; not documented on the model card",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "No — 69 named speaker identities",
+  "ctrl": "Emotion (10 languages), speaking rate, pitch, background noise, reverb, expressivity — all by description",
+  "train": 1,
+  "tr": "Train and finetune via the parler-tts repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/ai4bharat/indic-parler-tts"
+   ],
+   [
+    "GH",
+    "https://github.com/huggingface/parler-tts"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "PocketTTS",
+  "o": "Kyutai",
+  "a": "Continuous AR (CALM)",
+  "ac": "can",
+  "p": "100M",
+  "lic": "CC-BY-4.0",
+  "comm": 1,
+  "lang": "6 — en, fr, de, pt, it, es · <strong>community Hindi, Telugu, Gujarati</strong> checkpoints trained with the released code",
+  "indic": 1,
+  "s": "native",
+  "sd": "&ldquo;Audio streaming&rdquo; &mdash; transformer backbone + MLP that emits the next continuous VAE frame via consistency modeling",
+  "lat": "~200 ms first audio chunk · ~6&times; real time on 2 CPU cores (MacBook Air M4)",
+  "latd": "runs without a GPU",
+  "clone": 1,
+  "cl": "Plain WAV file as <code>--voice</code>",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "<strong>Training code released Aug 2026.</strong> Proof it works: <code>saryps-labs/pocket-tts-hindi</code> &mdash; 932 h IndicVoices + Kathbath, WER 23.3% vs 26.7% for the real recordings, SIM 0.93",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/kyutai/pocket-tts"
+   ],
+   [
+    "GH",
+    "https://github.com/kyutai-labs/pocket-tts"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2509.06926"
+   ],
+   [
+    "Hindi",
+    "https://huggingface.co/saryps-labs/pocket-tts-hindi"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "indus-pocket-tts",
+  "o": "Indus Labs",
+  "a": "Continuous AR (CALM)",
+  "ac": "can",
+  "p": "110M",
+  "lic": "CC-BY-4.0 (scripts MIT)",
+  "comm": 1,
+  "lang": "<strong>Hindi + Hinglish</strong>, Devanagari only; built for customer-service calls",
+  "indic": 1,
+  "s": "native",
+  "sd": "<code>stream()</code> yields 24 kHz audio chunks as they are generated",
+  "lat": "<strong>51 ms first audio (p50) on one CPU thread</strong>, int8 · 63 ms with 8 parallel streams · 6.3&times; real time",
+  "latd": "AMD EPYC, normalisation included, benchmark script shipped",
+  "clone": 0,
+  "cl": "No — one preset voice; audio encoder removed on purpose",
+  "ctrl": "None; text normaliser reads &#8377; amounts in Hindi, OTPs and order numbers digit by digit",
+  "train": 1,
+  "tr": "Recipe documented: ~90 h single-voice Hindi/Hinglish call-centre speech, new 4,000-token Devanagari+Latin tokenizer, ASR audit of number lines, 24&rarr;6-layer distillation",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Indus-Labs/indus-pocket-tts"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "dots.tts",
+  "o": "dots-studio",
+  "a": "Continuous AR (LLM + DiT head)",
+  "ac": "can",
+  "p": "2.2B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "24 — incl. <strong>Hindi</strong>, ar, th, vi, id, uk (card notes higher WER on Hindi)",
+  "indic": 1,
+  "s": "native",
+  "sd": "<strong>Double-streaming</strong>: <code>session.push_text_token(id)</code> consumes the upstream LLM one token at a time and returns an audio chunk or <code>None</code>. Also <code>generate_stream</code>",
+  "lat": "68 ms first chunk text-only · 204 ms with cloning · RTF 0.15 (H800, mf variant)",
+  "latd": "the only open model that streams text-in token by token",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "CFG / NFE (base, soar); MeanFlow 4-step on mf",
+  "train": 1,
+  "tr": "<code>train_dots_tts.py</code> + MeanFlow distillation script",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/dots-studio/dots.tts-soar"
+   ],
+   [
+    "GH",
+    "https://github.com/studio-dots-ai/dots.tts"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "Gepard-1.0",
+  "o": "nineninesix.ai",
+  "a": "AR codec LM (FSQ NanoCodec)",
+  "ac": "can",
+  "p": "556M",
+  "lic": "Apache-2.0 weights · codec under NVIDIA Open Model Licence",
+  "comm": 0,
+  "lang": "4 — en (US/UK), es-MX, pt-BR, nl",
+  "indic": 0,
+  "s": "native",
+  "sd": "&ldquo;Starts speaking the moment text begins arriving, generating audio piece by piece&rdquo;",
+  "lat": "TTFA ~50 ms (RTX 5090) · paper: RTF 0.067, TTFB 46 ms",
+  "latd": "<strong>256 concurrent streams, ~204&times; aggregate, one 96 GB GPU</strong> — best-documented throughput here",
+  "clone": 1,
+  "cl": "Few-second clip",
+  "ctrl": "CFG scale (distilled via DPO)",
+  "train": 1,
+  "tr": "<code>gepard-train</code> repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/nineninesix/gepard-1.0"
+   ],
+   [
+    "GH",
+    "https://github.com/nineninesix-ai/gepard-inference"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2609.04222"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "ZONOS2",
+  "o": "Zyphra",
+  "a": "MoE over DAC tokens",
+  "ac": "can",
+  "p": "MoE (undisclosed)",
+  "lic": "<strong>Conflicting:</strong> Apache-2.0 on HF, MIT on GitHub",
+  "comm": 1,
+  "lang": "33 in 3 tiers — Tier 3 includes <strong>Hindi, Tamil, Telugu, Bengali</strong>",
+  "indic": 1,
+  "s": "native",
+  "sd": "<code>stream</code> defaults to <code>true</code>: &ldquo;Stream audio chunks&rdquo;",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "ECAPA-TDNN speaker embedding",
+  "ctrl": "Quality buckets, trailing silence",
+  "train": 0,
+  "tr": "No training code",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Zyphra/ZONOS2"
+   ],
+   [
+    "GH",
+    "https://github.com/Zyphra/ZONOS2"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "CuteTTS",
+  "o": "OPPO",
+  "a": "Continuous AR",
+  "ac": "can",
+  "p": "~230M",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "5 — en, zh, fr, de, es",
+  "indic": 0,
+  "s": "native",
+  "sd": "&ldquo;~40 ms to the first audio chunk&rdquo;",
+  "lat": "~40 ms first chunk · ~9&times; real time (RTX 4090)",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Not documented",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/OPPOer/CuteTTS"
+   ],
+   [
+    "GH",
+    "https://github.com/OPPO-Mente-Lab/CuteTTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2608.08638"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "community"
+ },
+ {
+  "n": "GLM-TTS",
+  "o": "Zhipu / Z.ai",
+  "a": "LLM + flow (CosyVoice-style)",
+  "ac": "can",
+  "p": "1.5B",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "zh (primary), en",
+  "indic": 0,
+  "s": "native",
+  "sd": "&ldquo;Streaming Inference: supports real-time audio generation&rdquo;",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "3–10 s prompt",
+  "ctrl": "Emotion trained with multi-reward RL (GRPO); phoneme-level pronunciation",
+  "train": 0,
+  "tr": "Pretrain / SFT / LoRA + GRPO scripts",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/zai-org/GLM-TTS"
+   ],
+   [
+    "GH",
+    "https://github.com/zai-org/GLM-TTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2512.14291"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "community"
+ },
+ {
+  "n": "Confucius4-TTS",
+  "o": "NetEase Youdao",
+  "a": "Two-stage T2S + S2A",
+  "ac": "can",
+  "p": "Not documented",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "14 — zh, en, ja, ko, de, fr, es, id, it, th, pt, ru, ms, vi",
+  "indic": 0,
+  "s": "native",
+  "sd": "<code>--stream</code> / <code>generate_stream</code>; <code>/api/tts/stream</code> returns raw PCM. GitHub only, vLLM path",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "No reference transcript needed",
+  "ctrl": "Emotion transfer from reference clip",
+  "train": 1,
+  "tr": "<code>train_t2s</code> + <code>train_s2a</code>",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/netease-youdao/Confucius4-TTS"
+   ],
+   [
+    "GH",
+    "https://github.com/netease-youdao/Confucius4-TTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2608.11650"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "Soprano-1.1",
+  "o": "ekwek (indie)",
+  "a": "Not documented",
+  "ac": "",
+  "p": "80M",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English only",
+  "indic": 0,
+  "s": "native",
+  "sd": "&ldquo;Lossless streaming&rdquo; via <code>infer_stream</code>. Its OpenAI-compatible server does <em>not</em> stream",
+  "lat": "&lt;15 ms GPU · &lt;250 ms CPU",
+  "latd": "hardware not named",
+  "clone": 0,
+  "cl": "No",
+  "ctrl": "Sampling only",
+  "train": 1,
+  "tr": "soprano-factory (~600-line script)",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/ekwek/Soprano-1.1-80M"
+   ],
+   [
+    "GH",
+    "https://github.com/ekwek1/soprano"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "sopro-v2-turbo",
+  "o": "samuel-vitorino (indie)",
+  "a": "Not documented",
+  "ac": "",
+  "p": "122M",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "4 — en, pt, fr, de",
+  "indic": 0,
+  "s": "native",
+  "sd": "&ldquo;A 120M-parameter open model that streams&rdquo;",
+  "lat": "~300 ms TTFA on laptop CPU · RTF 0.21 streaming (M3), 0.07 (H100)",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot, 5–20 s",
+  "ctrl": "Sampling only",
+  "train": 0,
+  "tr": "<strong>No</strong> — authors not planning to release",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/samuel-vitorino/sopro-v2-turbo"
+   ],
+   [
+    "GH",
+    "https://github.com/samuel-vitorino/sopro"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "Vui / Vui Nano",
+  "o": "Fluxions AI",
+  "a": "Not documented",
+  "ac": "",
+  "p": "219M active / 305M",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English",
+  "indic": 0,
+  "s": "native",
+  "sd": "&ldquo;Real-time streaming&rdquo;; dependency-free C build for CPU",
+  "lat": "~9&times; real time streaming (RTX 4090)",
+  "latd": "TTS Arena V2: 1384 Elo (preliminary)",
+  "clone": 1,
+  "cl": "Yes",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Not documented",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/fluxions/vui"
+   ],
+   [
+    "GH",
+    "https://github.com/fluxions-ai/vui"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "ZeroTTS",
+  "o": "zeroweight-ai",
+  "a": "Not documented",
+  "ac": "",
+  "p": "202M",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "Vietnamese (+ English code-switch)",
+  "indic": 0,
+  "s": "native",
+  "sd": "&ldquo;First audio frame, not first full utterance&rdquo;",
+  "lat": "TTFA 53 / 66 / 89 ms (short / med / long) · RTF ~0.5 on 8 CPU threads",
+  "latd": "",
+  "clone": 0,
+  "cl": "No — voice encoder unpublished",
+  "ctrl": "Sampling only",
+  "train": 0,
+  "tr": "No",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/zeroweight-ai/ZeroTTS"
+   ],
+   [
+    "GH",
+    "https://github.com/zeroweight-ai/ZeroTTS"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "K&#305;zagan-TTS v1.0",
+  "o": "Alican Kiraz (indie)",
+  "a": "Tokenizer-free local diffusion",
+  "ac": "can",
+  "p": "2.29B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "Turkish",
+  "indic": 0,
+  "s": "native",
+  "sd": "VoxCPM2 fine-tune; <code>generate_streaming()</code>. No server shipped",
+  "lat": "Not published",
+  "latd": "evidence VoxCPM2 finetunes to a new language",
+  "clone": 1,
+  "cl": "Yes (similarity unverified)",
+  "ctrl": "Natural-language style prefix",
+  "train": 0,
+  "tr": "No (VoxCPM2's own scripts apply)",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/AlicanKiraz0/Kizagan-TTS-v1.0"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "community"
+ },
+ {
+  "n": "Dhee Pravega-TTS",
+  "o": "Dheeyantra Research Labs",
+  "a": "AR LM + causal flow",
+  "ac": "can",
+  "p": "0.5B (CosyVoice 3 fine-tune)",
+  "lic": "Research-only (dhee-research-only-v1.0)",
+  "comm": 0,
+  "lang": "17, <strong>12 Indic</strong> — as, bn, gu, hi, kn, ml, mr, <strong>or</strong>, pa, ta, te, Indian English",
+  "indic": 1,
+  "s": "partial",
+  "sd": "Inherits CosyVoice 3's streaming path; the card makes no streaming claim of its own",
+  "lat": "Not published",
+  "latd": "only streaming-capable model here covering Odia",
+  "clone": 1,
+  "cl": "Yes",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Uses upstream CosyVoice scripts",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/dheeyantra/dhee-pravega-tts"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "community"
+ },
+ {
+  "n": "TADA-1b",
+  "o": "Hume AI",
+  "a": "Dual-stream + streamable decoder",
+  "ac": "",
+  "p": "1B",
+  "lic": "Llama 3.2 Community Licence (weights) · MIT (code)",
+  "comm": 0,
+  "lang": "English (tada-3b-ml is multilingual)",
+  "indic": 0,
+  "s": "partial",
+  "sd": "Paper describes a &ldquo;streamable decoder using a local attention schema&rdquo;; no chunk API shipped",
+  "lat": "RTF ~0.12 (H100, cached prompts)",
+  "latd": "",
+  "clone": 1,
+  "cl": "Prompt-based",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Inference only",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/HumeAI/tada-1b"
+   ],
+   [
+    "GH",
+    "https://github.com/HumeAI/tada"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2602.23068"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "LFM2-Audio-1.5B",
+  "o": "Liquid AI",
+  "a": "Interleaved audio LM",
+  "ac": "",
+  "p": "1.47B",
+  "lic": "LFM Open Licence v1.0",
+  "comm": 0,
+  "lang": "English",
+  "indic": 0,
+  "s": "partial",
+  "sd": "Interleaved generation for real-time speech-to-speech; no audio-chunk TTS API",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "n/a",
+  "ctrl": "n/a",
+  "train": 1,
+  "tr": "No",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/LiquidAI/LFM2-Audio-1.5B"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "Covo-Audio-Chat",
+  "o": "Tencent",
+  "a": "Audio LLM",
+  "ac": "",
+  "p": "8.4B",
+  "lic": "Custom licence file",
+  "comm": 0,
+  "lang": "en, zh",
+  "indic": 0,
+  "s": "partial",
+  "sd": "A separate <em>-FD</em> variant is full-duplex; this checkpoint is not a streaming TTS",
+  "lat": "Not published",
+  "latd": "vLLM-Omni supported",
+  "clone": 1,
+  "cl": "Speaker decoupling",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Not documented",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/tencent/Covo-Audio-Chat"
+   ],
+   [
+    "GH",
+    "https://github.com/Tencent/Covo-Audio"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "Freya-TTS (small)",
+  "o": "freyavoice",
+  "a": "Not documented",
+  "ac": "",
+  "p": "183M",
+  "lic": "Apache-2.0 (large is commercial-only)",
+  "comm": 1,
+  "lang": "Turkish",
+  "indic": 0,
+  "s": "partial",
+  "sd": "Text-level: first synthesized <em>clause</em>, which its own paper distinguishes from XTTS's native first chunk",
+  "lat": "RTF 0.10–0.11 · TTFT ~0.5 s (RTX 4090)",
+  "latd": "",
+  "clone": 0,
+  "cl": "No — single speaker",
+  "ctrl": "Steps, seed",
+  "train": 1,
+  "tr": "Pretrain + SFT scripts",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/freyavoice/Freya-TTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2607.09530"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "Inflect-Micro-v2",
+  "o": "owensong (indie)",
+  "a": "Not documented",
+  "ac": "",
+  "p": "Tiny (37 MB)",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English, one voice",
+  "indic": 0,
+  "s": "partial",
+  "sd": "Punctuation-aware chunking — i.e. simulated",
+  "lat": "6.28&times; real time (CPU)",
+  "latd": "",
+  "clone": 0,
+  "cl": "No",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Adaptation toolkit incl. new-language path",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/owensong/Inflect-Micro-v2"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "OmniVoice",
+  "o": "k2-fsa",
+  "a": "NAR discrete diffusion LM",
+  "ac": "cant",
+  "p": "0.6B",
+  "lic": "Code Apache-2.0 · weights CC-BY-NC (Emilia data)",
+  "comm": 0,
+  "lang": "<strong>646 language tags</strong> — the widest coverage of any model here",
+  "indic": 1,
+  "s": "none",
+  "sd": "No streaming or chunked generation in the docs",
+  "lat": "RTF 0.025 · 0.0115 with FlashInfer (H100, batch 8)",
+  "latd": "40× real time, but batch-oriented",
+  "clone": 1,
+  "cl": "Short reference audio; voice design by attributes (gender, age, pitch, dialect, whisper)",
+  "ctrl": "Attribute-based voice design",
+  "train": 1,
+  "tr": "Complete pipeline in <code>examples/</code>: data prep, training, evaluation, finetuning",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/k2-fsa/OmniVoice"
+   ],
+   [
+    "GH",
+    "https://github.com/k2-fsa/OmniVoice"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2604.00688"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Chatterbox (+ Turbo / Nano / Multilingual)",
+  "o": "Resemble AI",
+  "a": "AR codec LM (no stream API)",
+  "ac": "cant",
+  "p": "110M–500M",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "Multilingual V3: 23 — incl. <strong>Hindi</strong>, ar, he, sw, ms",
+  "indic": 1,
+  "s": "none",
+  "sd": "No native streaming in the official repo. Turbo quotes sub-200 ms latency but not streaming",
+  "lat": "Nano: 3× real time on 8 CPU cores",
+  "latd": "",
+  "clone": 1,
+  "cl": "Reference clip",
+  "ctrl": "Paralinguistic tags <code>[cough] [laugh] [chuckle]</code>; original variant adds CFG weight + exaggeration",
+  "train": 0,
+  "tr": "<strong>None</strong> — inference only; the language packs are undocumented finetunes",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/ResembleAI/chatterbox"
+   ],
+   [
+    "GH",
+    "https://github.com/resemble-ai/chatterbox"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "IndexTTS-2.5",
+  "o": "bilibili",
+  "a": "AR T2S + NAR S2M",
+  "ac": "cant",
+  "p": "~0.8B GPT backbone",
+  "lic": "bilibili Model Use Licence",
+  "comm": 0,
+  "lang": "5 — zh, en, ja, es, ar",
+  "indic": 0,
+  "s": "none",
+  "sd": "Explicitly segment-based: long text is split and concatenated with short silences",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot from one clip",
+  "ctrl": "8-dimensional emotion vector; <code>duration_factor</code> 0.5–2.0 for speed",
+  "train": 0,
+  "tr": "Inference only",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/IndexTeam/IndexTTS-2.5"
+   ],
+   [
+    "GH",
+    "https://github.com/index-tts/index-tts"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2601.03888"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "Supertonic-3",
+  "o": "Supertone",
+  "a": "Small ONNX feed-forward",
+  "ac": "cant",
+  "p": "~99M (ONNX)",
+  "lic": "OpenRAIL-M (code MIT)",
+  "comm": 0,
+  "lang": "31 — incl. <strong>Hindi</strong>",
+  "indic": 1,
+  "s": "none",
+  "sd": "Not mentioned",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "Preset styles only — custom voices need the <strong>paid</strong> Voice Builder",
+  "ctrl": "Tags <code>&lt;laugh&gt; &lt;breath&gt; &lt;sigh&gt;</code>",
+  "train": 0,
+  "tr": "Inference only",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Supertone/supertonic-3"
+   ],
+   [
+    "GH",
+    "https://github.com/supertone-inc/supertonic"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "AuK / AuK-Flash",
+  "o": "Tencent Hunyuan",
+  "a": "Rectified flow / MMDiT",
+  "ac": "cant",
+  "p": "1.5B (+4-step distilled)",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "zh, en",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not mentioned",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Emotion editing and speed editing via natural-language instruction; also paralinguistic editing, enhancement, separation",
+  "train": 1,
+  "tr": "Finetuning referenced in repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/tencent/AuK"
+   ],
+   [
+    "GH",
+    "https://github.com/Tencent-Hunyuan/AuK"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2609.08936"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "CSM-1B",
+  "o": "Sesame",
+  "a": "AR codec LM (no stream API)",
+  "ac": "cant",
+  "p": "1B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not documented in repo or card",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "Base model, not tuned to a voice",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "HF Trainer example on the model card; no training code in repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/sesame/csm-1b"
+   ],
+   [
+    "GH",
+    "https://github.com/SesameAILabs/csm"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Zonos-v0.1",
+  "o": "Zyphra",
+  "a": "AR over DAC",
+  "ac": "cant",
+  "p": "2B (transformer &amp; hybrid)",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "5 — en, ja, zh, fr, de",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not mentioned",
+  "lat": "RTF ~2× real time (RTX 4090)",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot, 10–30 s sample; audio-prefix conditioning",
+  "ctrl": "Speaking rate, pitch variation, audio quality, and explicit emotion conditioning (happiness, anger, sadness, fear)",
+  "train": 0,
+  "tr": "Not mentioned",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Zyphra/Zonos-v0.1-transformer"
+   ],
+   [
+    "GH",
+    "https://github.com/Zyphra/Zonos"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "Spark-TTS",
+  "o": "SparkAudio",
+  "a": "AR LM + BiCodec",
+  "ac": "cant",
+  "p": "0.5B (Qwen2.5)",
+  "lic": "CC-BY-NC-SA-4.0",
+  "comm": 0,
+  "lang": "en, zh + code-switching",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not mentioned",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Gender, pitch, speaking rate",
+  "train": 0,
+  "tr": "Training code listed as to-do, not released",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/SparkAudio/Spark-TTS-0.5B"
+   ],
+   [
+    "GH",
+    "https://github.com/SparkAudio/Spark-TTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2503.01710"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "Kokoro-82M",
+  "o": "hexgrad",
+  "a": "StyleTTS2 + ISTFTNet",
+  "ac": "cant",
+  "p": "82M",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "8 languages, 54 voices",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not mentioned — StyleTTS2-style decoder",
+  "lat": "Cheapest hosted TTS on Artificial Analysis at $0.65/1M chars",
+  "latd": "11.6M downloads — most-downloaded TTS model on the Hub",
+  "clone": 0,
+  "cl": "<strong>No</strong> — explicitly excluded from training data",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Architecture open (StyleTTS2); no first-party training recipe",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/hexgrad/Kokoro-82M"
+   ],
+   [
+    "GH",
+    "https://github.com/hexgrad/kokoro"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "F5-TTS / E2-TTS",
+  "o": "SWivid",
+  "a": "NAR flow matching",
+  "ac": "cant",
+  "p": "—",
+  "lic": "CC-BY-NC-4.0",
+  "comm": 0,
+  "lang": "Base zh/en; large community finetunes (Russian, Indonesian, Hindi)",
+  "indic": 1,
+  "s": "none",
+  "sd": "<strong>Architectural</strong>: non-autoregressive flow matching fixes total duration before the first frame, so it cannot stream without redesign",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Speed via duration scaling",
+  "train": 1,
+  "tr": "Full training + finetuning in repo — the most-forked TTS training codebase",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/SWivid/F5-TTS"
+   ],
+   [
+    "GH",
+    "https://github.com/SWivid/F5-TTS"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2410.06885"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "IndicF5",
+  "o": "AI4Bharat",
+  "a": "NAR flow matching",
+  "ac": "cant",
+  "p": "0.4B",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "<strong>11 Indian languages</strong> — as, bn, gu, hi, kn, ml, mr, or, pa, ta, te",
+  "indic": 1,
+  "s": "none",
+  "sd": "F5 architecture — same non-autoregressive limitation",
+  "lat": "Not published",
+  "latd": "Trained on ~1,417 h (Rasa, IndicTTS, LIMMITS, IndicVoices-R)",
+  "clone": 1,
+  "cl": "Reference prompt audio; permission-gated in the licence terms",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Repo available; training scope not detailed",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/ai4bharat/IndicF5"
+   ],
+   [
+    "GH",
+    "https://github.com/ai4bharat/IndicF5"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "rumik-oss-1",
+  "o": "rumik-ai",
+  "a": "AR codec LM (no stream API)",
+  "ac": "cant",
+  "p": "3B",
+  "lic": "CC-BY-NC-4.0",
+  "comm": 0,
+  "lang": "<strong>22 Indic + English</strong>, native scripts and romanized",
+  "indic": 1,
+  "s": "none",
+  "sd": "Generates all audio tokens before decoding",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "<strong>No</strong> — 4 fixed voices (Ira, Aisha, Siya, Zoya)",
+  "ctrl": "<code>&lt;description=&quot;excited, Hindi accent, fast pace&quot;&gt;</code> — tone, accent, pace; inline vocalizations",
+  "train": 0,
+  "tr": "Training recipe promised with the technical report, not yet released",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/rumik-ai/rumik-oss-1"
+   ],
+   [
+    "GH",
+    "https://github.com/ira-rumik/nova-bench"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "indic-speak",
+  "o": "bodhan-ai",
+  "a": "AR LM + SNAC + Vocos",
+  "ac": "cant",
+  "p": "3B (Llama-3.2-3B)",
+  "lic": "Indic Open Model Licence v1.0",
+  "comm": 0,
+  "lang": "<strong>13 production + 10 preview Indian languages</strong>",
+  "indic": 1,
+  "s": "none",
+  "sd": "Staged pipeline: text → LM → SNAC → Vocos",
+  "lat": "~200 ms before audio starts",
+  "latd": "publisher-reported",
+  "clone": 0,
+  "cl": "<strong>No</strong> — 95 library voices from consenting artists",
+  "ctrl": "<code>style</code> field exists but is described as preview-quality and inconsistent",
+  "train": 0,
+  "tr": "No public training code",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/bodhan-ai/indic-speak"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "Veena",
+  "o": "Maya Research",
+  "a": "AR codec LM (SNAC)",
+  "ac": "cant",
+  "p": "3B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "Hindi + English, code-mixed",
+  "indic": 1,
+  "s": "none",
+  "sd": "Streaming inference is on the roadmap, not shipped",
+  "lat": "&lt;80 ms (H100) · ~120 ms (A100) · ~200 ms (RTX 4090) · RTF 0.05",
+  "latd": "non-streaming end-to-end",
+  "clone": 0,
+  "cl": "<strong>No</strong> — 4 voices (kavya, agastya, maitri, vinaya)",
+  "ctrl": "Emotion and prosody control tokens are planned, not implemented",
+  "train": 0,
+  "tr": "Config published, code not",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/maya-research/veena"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "Magpie TTS Multilingual",
+  "o": "NVIDIA",
+  "a": "Frame-stacked local transformer",
+  "ac": "cant",
+  "p": "364M",
+  "lic": "NVIDIA Open Model Licence",
+  "comm": 0,
+  "lang": "12 — incl. <strong>Hindi</strong>, ar, zh, ja, ko, vi",
+  "indic": 1,
+  "s": "none",
+  "sd": "Sliding window for long text, not streaming",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "<strong>Removed for security reasons</strong> — 5 fixed voices",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Finetuning via NVIDIA NeMo Speech framework",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/nvidia/magpie_tts_multilingual_357m"
+   ],
+   [
+    "GH",
+    "https://github.com/NVIDIA-NeMo/Speech"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Audio8-TTS Preview",
+  "o": "Edge0",
+  "a": "DualAR codec LM",
+  "ac": "cant",
+  "p": "0.1B / 0.6B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "11 — yue, zh, nl, en, fr, de, it, ja, ko, pl, es",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not documented; 2,048 packed text/audio positions",
+  "lat": "Not published",
+  "latd": "DualAR architecture, credited to Fish Audio S2 Pro",
+  "clone": 1,
+  "cl": "Zero-shot; requires matching reference transcript",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Supervised finetuning in repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Edge0/Audio8-TTS-Preview-0.6b"
+   ],
+   [
+    "GH",
+    "https://github.com/Audio8-AI/Audio8_TTS"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "VibeVoice-1.5B",
+  "o": "Microsoft",
+  "a": "LLM + next-token diffusion",
+  "ac": "cant",
+  "p": "3B",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "English, Chinese",
+  "indic": 0,
+  "s": "none",
+  "sd": "Long-form model; streaming lives in the separate Realtime-0.5B variant",
+  "lat": "Not published",
+  "latd": "Up to 90 min of audio, 4 distinct speakers",
+  "clone": 0,
+  "cl": "Not a documented feature",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Code on GitHub",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/microsoft/VibeVoice-1.5B"
+   ],
+   [
+    "GH",
+    "https://github.com/microsoft/VibeVoice"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2508.19205"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "Higgs Audio v2",
+  "o": "Boson AI",
+  "a": "AR LM + audio dual FFN",
+  "ac": "cant",
+  "p": "5.8B (3.6B LLM + 2.2B audio FFN)",
+  "lic": "Custom (&ldquo;other&rdquo;)",
+  "comm": 0,
+  "lang": "4 — en, zh, de, ko",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not documented for v2",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot + multi-speaker",
+  "ctrl": "Emotion demonstrated in benchmarks; no documented tag set",
+  "train": 0,
+  "tr": "Training code available; <code>use_text_head=True</code> for finetuning",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/bosonai/higgs-tts-2-3b-base"
+   ],
+   [
+    "GH",
+    "https://github.com/boson-ai/higgs-audio"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "Dia-1.6B",
+  "o": "Nari Labs",
+  "a": "AR over DAC",
+  "ac": "cant",
+  "p": "1.6B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "English only",
+  "indic": 0,
+  "s": "none",
+  "sd": "Generates complete outputs",
+  "lat": "Not published",
+  "latd": "~10 GB VRAM",
+  "clone": 1,
+  "cl": "Audio prompt for speaker consistency",
+  "ctrl": "Dialogue tags <code>[S1] [S2]</code>; nonverbals <code>(laughs) (coughs) (sighs)</code>",
+  "train": 0,
+  "tr": "Inference only",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/nari-labs/Dia-1.6B"
+   ],
+   [
+    "GH",
+    "https://github.com/nari-labs/dia"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "MegaTTS 3",
+  "o": "ByteDance",
+  "a": "Latent diffusion transformer",
+  "ac": "cant",
+  "p": "0.45B DiT backbone",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "zh, en + code-switching",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not mentioned",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "High quality, but the <strong>WaveVAE encoder weights are withheld</strong> — you must request .npy files from the authors",
+  "ctrl": "Accent-intensity control; duration control listed as coming",
+  "train": 0,
+  "tr": "No training code; described as academic-purpose",
+  "l": [
+   [
+    "GH",
+    "https://github.com/bytedance/MegaTTS3"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2502.18924"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "ZipVoice",
+  "o": "k2-fsa",
+  "a": "NAR flow matching",
+  "ac": "cant",
+  "p": "123M",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "zh, en",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not mentioned",
+  "lat": "Not published",
+  "latd": "Triton GPU runtime + sherpa-onnx CPU deployment",
+  "clone": 1,
+  "cl": "State-of-the-art speaker similarity at 123M",
+  "ctrl": "<code>--speed</code>",
+  "train": 1,
+  "tr": "Training, finetuning and evaluation recipes in <code>egs/</code>",
+  "l": [
+   [
+    "GH",
+    "https://github.com/k2-fsa/ZipVoice"
+   ],
+   [
+    "arXiv",
+    "https://arxiv.org/abs/2506.13053"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "KaniTTS",
+  "o": "nineninesix-ai",
+  "a": "AR codec LM (NanoCodec)",
+  "ac": "cant",
+  "p": "370M–450M",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "en, zh, de, ar, es, ko, ja + multilingual checkpoints",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not stated in README",
+  "lat": "RTF 0.190–0.600 across GPUs",
+  "latd": "",
+  "clone": 0,
+  "cl": "Roadmap only",
+  "ctrl": "Described as limited without finetuning",
+  "train": 1,
+  "tr": "Dedicated KaniTTS-Finetune-pipeline repo with configs, scripts, eval",
+  "l": [
+   [
+    "GH",
+    "https://github.com/nineninesix-ai/kani-tts"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "OuteTTS 1.0",
+  "o": "edwko",
+  "a": "AR codec LM",
+  "ac": "cant",
+  "p": "—",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "Multilingual with cross-lingual speech; list not enumerated",
+  "indic": 0,
+  "s": "none",
+  "sd": "Batched inference documented, streaming not",
+  "lat": "Batched RTF benchmarks on L40S",
+  "latd": "",
+  "clone": 1,
+  "cl": "Reusable speaker profiles from audio",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Not mentioned",
+  "l": [
+   [
+    "GH",
+    "https://github.com/edwko/OuteTTS"
+   ]
+  ],
+  "train_src": "community"
+ },
+ {
+  "n": "IMS-Toucan",
+  "o": "Univ. of Stuttgart",
+  "a": "Meta-learned FastSpeech-style",
+  "ac": "cant",
+  "p": "—",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "<strong>7,000+ languages</strong> via meta-learning",
+  "indic": 1,
+  "s": "none",
+  "sd": "Not mentioned",
+  "lat": "Not published",
+  "latd": "&ldquo;Fast, controllable, doesn't require a ton of compute&rdquo;",
+  "clone": 1,
+  "cl": "Exact prosody cloning, zero-shot multispeaker",
+  "ctrl": "Emotion via natural-language prompts; duration, pitch-variance and energy-variance scaling",
+  "train": 1,
+  "tr": "Full training code + recipes for custom datasets",
+  "l": [
+   [
+    "GH",
+    "https://github.com/DigitalPhonetics/IMS-Toucan"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "MMS-TTS",
+  "o": "Meta",
+  "a": "VITS per language",
+  "ac": "cant",
+  "p": "VITS per language",
+  "lic": "CC-BY-NC-4.0",
+  "comm": 0,
+  "lang": "<strong>1,100+ languages</strong>, one checkpoint each — incl. Bengali, Hindi",
+  "indic": 1,
+  "s": "none",
+  "sd": "Not applicable — classic VITS",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "No",
+  "ctrl": "No",
+  "train": 1,
+  "tr": "VITS training is well-trodden; no first-party recipe",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/facebook/mms-tts-eng"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "MeloTTS",
+  "o": "MyShell + MIT",
+  "a": "VITS / Bert-VITS2",
+  "ac": "cant",
+  "p": "—",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "en (4 accents), es, fr, zh, ja, ko",
+  "indic": 0,
+  "s": "none",
+  "sd": "File-based generation",
+  "lat": "Fast enough for CPU real-time inference",
+  "latd": "",
+  "clone": 0,
+  "cl": "No",
+  "ctrl": "Speed adjustment",
+  "train": 1,
+  "tr": "Training on custom dataset documented",
+  "l": [
+   [
+    "GH",
+    "https://github.com/myshell-ai/MeloTTS"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Piper",
+  "o": "OHF-Voice",
+  "a": "VITS + espeak-ng",
+  "ac": "cant",
+  "p": "VITS",
+  "lic": "GPL-3.0",
+  "comm": 0,
+  "lang": "Large voice catalogue across many languages",
+  "indic": 1,
+  "s": "none",
+  "sd": "Not in README",
+  "lat": "Designed for fast local synthesis; embeds espeak-ng for phonemization",
+  "latd": "",
+  "clone": 0,
+  "cl": "No",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "docs/TRAINING.md for new voices",
+  "l": [
+   [
+    "GH",
+    "https://github.com/OHF-Voice/piper1-gpl"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "sanoTTS",
+  "o": "Ampixa",
+  "a": "Duration->acoustic->decoder",
+  "ac": "cant",
+  "p": "0.29M–2.3M",
+  "lic": "GPL-3.0",
+  "comm": 0,
+  "lang": "6 — en, <strong>Nepali, Hindi</strong>, Vietnamese, Indonesian, Chinese (11 voices)",
+  "indic": 1,
+  "s": "none",
+  "sd": "Sequential duration → acoustic → decoder pipeline",
+  "lat": "Runs real-time on a $3 ESP32-S3 microcontroller; WebAssembly in-browser",
+  "latd": "the smallest model in this survey by three orders of magnitude",
+  "clone": 0,
+  "cl": "No — 11 fixed voices",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Distillation recipe in docs/",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/ampixa/sanoTTS"
+   ],
+   [
+    "GH",
+    "https://github.com/Ampixa/sanoTTS"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "MaskGCT",
+  "o": "Amphion",
+  "a": "Masked generative",
+  "ac": "cant",
+  "p": "—",
+  "lic": "CC-BY-NC-4.0",
+  "comm": 0,
+  "lang": "6 — en, zh, ko, ja, fr, de",
+  "indic": 0,
+  "s": "none",
+  "sd": "Masked generative transformer, non-autoregressive",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Amphion toolkit",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/amphion/MaskGCT"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "Llasa-3B",
+  "o": "HKUST Audio",
+  "a": "AR codec LM",
+  "ac": "cant",
+  "p": "3B",
+  "lic": "CC-BY-NC-4.0",
+  "comm": 0,
+  "lang": "zh, en",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not documented",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "LLaMA-based; community training recipes",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/HKUSTAudio/Llasa-3B"
+   ]
+  ],
+  "train_src": "official"
+ },
+ {
+  "n": "Bark",
+  "o": "Suno",
+  "a": "AR codec LM (EnCodec)",
+  "ac": "cant",
+  "p": "—",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "13",
+  "indic": 1,
+  "s": "none",
+  "sd": "Not documented",
+  "lat": "Not published",
+  "latd": "Historic reference point — scored under 10% win-rate on EmergentTTS-Eval",
+  "clone": 0,
+  "cl": "Speaker presets",
+  "ctrl": "Nonverbal tags (laughter, sighs, music)",
+  "train": 0,
+  "tr": "Inference only",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/suno/bark"
+   ]
+  ],
+  "train_src": "none"
+ },
+ {
+  "n": "svara-TTS v1",
+  "o": "Kenpath",
+  "a": "AR codec LM (Orpheus-style)",
+  "ac": "",
+  "p": "3.3B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "<strong>19 — 18 Indic</strong>: hi, bn, mr, te, kn, <strong>Bhojpuri, Magahi, Chhattisgarhi, Maithili</strong>, as, <strong>Bodo, Dogri</strong>, gu, ml, pa, ta, ne, <strong>Sanskrit</strong> + Indian English",
+  "indic": 1,
+  "s": "none",
+  "sd": "No streaming claim anywhere; only &ldquo;low-latency&rdquo;",
+  "lat": "Not published",
+  "latd": "2000+ h from SYSPIN, RASA, IndicTTS, SPICOR (~50 speakers)",
+  "clone": 0,
+  "cl": "Speaker IDs &ldquo;Language (Gender)&rdquo;, zero-shot paths mentioned",
+  "ctrl": "Emotion tags <code>&lt;happy&gt; &lt;sad&gt; &lt;anger&gt; &lt;fear&gt;</code>",
+  "train": 0,
+  "tr": "Inference repo &ldquo;coming soon&rdquo;",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/kenpath/svara-tts-v1"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "community"
+ },
+ {
+  "n": "Ming-omni-tts",
+  "o": "inclusionAI (Ant Group)",
+  "a": "LLM, patch-by-patch at 3.1 Hz",
+  "ac": "",
+  "p": "0.5B / 16.8B-A3B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "zh (incl. Cantonese), en",
+  "indic": 0,
+  "s": "none",
+  "sd": "No streaming claim; 3.1 Hz LLM frame rate described as cutting latency",
+  "lat": "Not published",
+  "latd": "vLLM-Omni + SGLang-Omni supported",
+  "clone": 1,
+  "cl": "Yes; also voice design from text",
+  "ctrl": "Rate, pitch, volume, emotion, dialect; 100+ voices",
+  "train": 0,
+  "tr": "Yes",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/inclusionAI/Ming-omni-tts-0.5B"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "MOSS-TTSD v1.0",
+  "o": "OpenMOSS",
+  "a": "AR codec LM",
+  "ac": "",
+  "p": "8.36B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "20 (no Indic)",
+  "indic": 0,
+  "s": "none",
+  "sd": "Long-form dialogue / podcast model; streaming lives in MOSS-TTS-Realtime",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Turn-taking, multi-speaker",
+  "train": 1,
+  "tr": "MOSS-TTS repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/OpenMOSS-Team/MOSS-TTSD-v1.0"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "MOSS-VoiceGenerator",
+  "o": "OpenMOSS",
+  "a": "AR codec LM",
+  "ac": "",
+  "p": "2.11B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "Multilingual",
+  "indic": 0,
+  "s": "none",
+  "sd": "Voice <em>design</em> model — timbre from free text, no reference audio",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "Designs new voices instead",
+  "ctrl": "Free-form voice description",
+  "train": 1,
+  "tr": "MOSS-TTS repo",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "MiMo-Audio-7B",
+  "o": "Xiaomi",
+  "a": "Audio LLM",
+  "ac": "",
+  "p": "8B",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "Not documented",
+  "indic": 0,
+  "s": "none",
+  "sd": "General audio LM, not a dedicated TTS",
+  "lat": "Not published",
+  "latd": "vLLM-Omni supported",
+  "clone": 1,
+  "cl": "Few-shot",
+  "ctrl": "Few-shot instruction",
+  "train": 0,
+  "tr": "Yes",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/XiaomiMiMo/MiMo-Audio-7B-Instruct"
+   ],
+   [
+    "GH",
+    "https://github.com/XiaomiMiMo/MiMo-Audio"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "kugelaudio-0-open",
+  "o": "KugelAudio / HPI",
+  "a": "Continuous AR (VibeVoice-derived)",
+  "ac": "",
+  "p": "7B",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "23–24 European",
+  "indic": 0,
+  "s": "none",
+  "sd": "No streaming in open release; the &lt;100 ms claim is their hosted API",
+  "lat": "~1.0&times; real time · ~19 GB VRAM",
+  "latd": "",
+  "clone": 0,
+  "cl": "No — 4 fixed voices",
+  "ctrl": "CFG, temperature",
+  "train": 0,
+  "tr": "No",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/kugelaudio/kugelaudio-0-open"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "MioTTS",
+  "o": "Aratako",
+  "a": "AR codec LM (MioCodec 25 Hz)",
+  "ac": "",
+  "p": "0.1B – 2.6B",
+  "lic": "Mixed by size: LFM Open / Apache-2.0 / Falcon",
+  "comm": 0,
+  "lang": "ja, en",
+  "indic": 0,
+  "s": "none",
+  "sd": "No streaming claim",
+  "lat": "RTF 0.135–0.145 (2.6B, RTX 5090, vLLM)",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Not documented",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Aratako/MioTTS-2.6B"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "Irodori-TTS v4.1",
+  "o": "Aratako / phasefield-audio",
+  "a": "RF-DiT flow matching",
+  "ac": "cant",
+  "p": "766M",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "Japanese",
+  "indic": 0,
+  "s": "none",
+  "sd": "Flow matching; no streaming",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Yes, long-reference",
+  "ctrl": "Voice design by caption + emoji style control",
+  "train": 1,
+  "tr": "Training scripts",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Aratako/Irodori-TTS-v4.1-Small"
+   ],
+   [
+    "GH",
+    "https://github.com/Aratako/Irodori-TTS"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "SoulX-Podcast-1.7B",
+  "o": "Soul AI Lab",
+  "a": "Not documented",
+  "ac": "",
+  "p": "2.06B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "zh, en + dialects",
+  "indic": 0,
+  "s": "none",
+  "sd": "Explicit TODO: &ldquo;Add support for streaming inference&rdquo;",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot",
+  "ctrl": "Podcast / multi-speaker",
+  "train": 0,
+  "tr": "Yes",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Soul-AILab/SoulX-Podcast-1.7B"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "Dramabox",
+  "o": "Resemble AI",
+  "a": "DiT + flow matching (LTX-2.3 IC-LoRA)",
+  "ac": "cant",
+  "p": "3.3B branch",
+  "lic": "LTX-2 Community Licence",
+  "comm": 0,
+  "lang": "English",
+  "indic": 0,
+  "s": "none",
+  "sd": "Diffusion transformer",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Optional 10 s reference",
+  "ctrl": "Prompt controls identity, emotion, delivery, laughs, sighs, breaths, pauses",
+  "train": 0,
+  "tr": "Not documented",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/ResembleAI/Dramabox"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "community"
+ },
+ {
+  "n": "Muyan-TTS",
+  "o": "MYZY-AI",
+  "a": "Not documented",
+  "ac": "",
+  "p": "3.6B",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "Not documented",
+  "indic": 0,
+  "s": "none",
+  "sd": "No streaming claim",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "Not documented",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Podcast-oriented, trainable",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/MYZY-AI/Muyan-TTS"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "V&#257;gdhenu",
+  "o": "prathoshap",
+  "a": "NAR flow matching (IndicF5)",
+  "ac": "cant",
+  "p": "~337M + BigVGAN-v2",
+  "lic": "Apache-2.0 (BigVGAN keeps NVIDIA terms)",
+  "comm": 0,
+  "lang": "<strong>Sanskrit</strong> (via Kannada script)",
+  "indic": 1,
+  "s": "none",
+  "sd": "F5 lineage — structurally non-streaming",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 0,
+  "cl": "Single chant voice",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Fine-tune recipe + dataset",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/prathoshap/vagdhenu"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "NeuTTS Nano / 2E",
+  "o": "Neuphonic",
+  "a": "AR codec LM",
+  "ac": "",
+  "p": "229M / 236M",
+  "lic": "&ldquo;other&rdquo; (NeuTTS Open Licence)",
+  "comm": 0,
+  "lang": "English (+ nano-spanish)",
+  "indic": 0,
+  "s": "none",
+  "sd": "Not documented on card",
+  "lat": "Not published",
+  "latd": "siblings of NeuTTS Air",
+  "clone": 1,
+  "cl": "Yes",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Not documented",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/neuphonic/neutts-nano"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "Vocetta2",
+  "o": "Vantora Labs",
+  "a": "Distilled micro-model",
+  "ac": "",
+  "p": "<strong>276K</strong>",
+  "lic": "MIT",
+  "comm": 1,
+  "lang": "English",
+  "indic": 0,
+  "s": "none",
+  "sd": "No streaming",
+  "lat": "RTF 0.0125 (CPU), ~80&times; real time",
+  "latd": "smallest usable TTS found",
+  "clone": 0,
+  "cl": "No",
+  "ctrl": "No",
+  "train": 1,
+  "tr": "Full distillation recipe",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/VantoraLabs/Vocetta2-276k"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "Sofelia-TTS",
+  "o": "hamdallah",
+  "a": "Not documented",
+  "ac": "",
+  "p": "507M",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "Palestinian Arabic, en",
+  "indic": 0,
+  "s": "none",
+  "sd": "&ldquo;Optimized for real-time&rdquo; is not streaming",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Few-second reference",
+  "ctrl": "Not documented",
+  "train": 1,
+  "tr": "Training details published",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/hamdallah/Sofelia-TTS"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "official"
+ },
+ {
+  "n": "Amphion Metis",
+  "o": "Amphion",
+  "a": "Masked generative",
+  "ac": "cant",
+  "p": "&lt;20M trainable",
+  "lic": "CC-BY-NC-4.0",
+  "comm": 0,
+  "lang": "Not documented",
+  "indic": 0,
+  "s": "none",
+  "sd": "Non-autoregressive",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Zero-shot TTS + VC + enhancement",
+  "ctrl": "Multi-task",
+  "train": 0,
+  "tr": "Base + task fine-tunes",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/amphion/Metis"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "none"
+ },
+ {
+  "n": "IndicF5 Hindi-English code-switch",
+  "o": "Tharshan (community)",
+  "a": "NAR flow matching",
+  "ac": "cant",
+  "p": "0.3B + adapter",
+  "lic": "Apache-2.0",
+  "comm": 1,
+  "lang": "Hindi-English code-switched + 9 Indic reference voices",
+  "indic": 1,
+  "s": "none",
+  "sd": "F5 lineage &mdash; structurally non-streaming",
+  "lat": "Not published",
+  "latd": "",
+  "clone": 1,
+  "cl": "Reference clip + exact transcript",
+  "ctrl": "Not documented",
+  "train": 0,
+  "tr": "Adapter/QLoRA on OpenSLR-104, 2&times; T4, ~10 h &mdash; fixes English words inside Hindi sentences",
+  "l": [
+   [
+    "HF",
+    "https://huggingface.co/Tharshan/indicf5_hindi-english_code_switch"
+   ]
+  ],
+  "nw": 1,
+  "train_src": "community"
+ }
+]

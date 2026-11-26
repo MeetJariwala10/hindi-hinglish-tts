@@ -1,0 +1,100 @@
+{
+ "note": "p95 time to first audible audio over a 24-hour window, about 96 samples each, snapshot 25 Sep 2026. Includes network from Coval's runners, so these are hosted-API numbers, not self-hosted ones. Median across about 30 models: 275 ms.",
+ "rows": [
+  [
+   "Fluxions Vui",
+   "90",
+   "Open weights"
+  ],
+  [
+   "Inworld TTS Flash 2",
+   "93",
+   ""
+  ],
+  [
+   "Gradium Default",
+   "93",
+   ""
+  ],
+  [
+   "Qwen3 TTS Fast",
+   "96",
+   "Listed under Nari Labs as host"
+  ],
+  [
+   "Speechify Simba 3.0",
+   "160",
+   ""
+  ],
+  [
+   "Speechify Simba 3.2",
+   "167",
+   ""
+  ],
+  [
+   "Inworld TTS 2",
+   "188",
+   ""
+  ],
+  [
+   "ElevenLabs Flash v2.5",
+   "218",
+   "Vendor claims about 75 ms model-only"
+  ],
+  [
+   "Deepgram Flux TTS",
+   "241",
+   ""
+  ],
+  [
+   "Cartesia Sonic 3.5",
+   "324",
+   ""
+  ],
+  [
+   "Rime Mist v3",
+   "362",
+   ""
+  ],
+  [
+   "Cartesia Sonic 3.6",
+   "376",
+   ""
+  ],
+  [
+   "Deepgram Aura 2",
+   "495",
+   ""
+  ],
+  [
+   "Fish S1 (hosted)",
+   "525",
+   "Vendor claims about 100 ms on its own stack"
+  ],
+  [
+   "Fish S2.1 Pro (hosted)",
+   "546",
+   ""
+  ],
+  [
+   "Smallest Lightning v3.1 Pro",
+   "659",
+   "Indian vendor"
+  ],
+  [
+   "Alibaba Qwen3 TTS Flash Realtime",
+   "788",
+   ""
+  ],
+  [
+   "Google Chirp 3 HD",
+   "983",
+   "Lowest WER on the board (1.1%)"
+  ],
+  [
+   "OpenAI GPT-4o-mini-TTS",
+   "5019",
+   ""
+  ]
+ ]
+}

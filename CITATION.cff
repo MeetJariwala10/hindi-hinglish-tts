@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "Hindi & Hinglish TTS Guide: streaming text-to-speech for English, Hindi and Hinglish"
+message: "If you use this guide or its data, please cite it as below."
+type: dataset
+authors:
+  - name: "Hindi & Hinglish TTS Guide contributors"
+license: CC-BY-4.0
+date-released: "2026-11-26"
+keywords:
+  - text-to-speech
+  - streaming TTS
+  - Hindi
+  - Hinglish
+  - code-switching
+  - speech datasets
+  - voice agents

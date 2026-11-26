@@ -1,0 +1,423 @@
+{
+ "answer": "Train the TTS on mixed script (आपका payment successful हो गया है) with a fixed word list for which words stay English. At run time, ask the LLM for the same, and put a small converter in front of the TTS that turns any romanized Hindi words into Devanagari (about 10 to 30 ms per sentence).",
+ "conventions": [
+  {
+   "id": "A",
+   "name": "Mixed script",
+   "example": "आपका payment successful हो गया है",
+   "desc": "Hindi words in Devanagari, English words in Latin. The convention of the only large public code-mixed speech corpus (MUCS) and of every vendor that documents Hinglish input.",
+   "datasets": "MUCS 2021 / OpenSLR-104 (about 90 h, the only sizeable public code-mixed speech corpus), agarwalayushi/hinglish code-mixed rows",
+   "models": "indus-pocket-tts, IndicF5 Hindi-English fine-tunes, Veena, rumik-oss-1 samples, XTTS-Hinglish",
+   "vendors": "Sarvam, Smallest.ai and Gnani ask for this; Cartesia accepts it",
+   "verdict": "Recommended for training",
+   "tone": "ok",
+   "pros": "Script tells you the language of every word for free, so numbers, dates and English spellings are easy to normalise and check. English words keep one spelling. Converts cheaply to the other two forms. Modern LLM-TTS tokenizers already cover both scripts.",
+   "cons": "Public data is inconsistent: the same corpus writes operating system in one line and ऑपरेटिंग सिस्टम in the next. You need your own word list and rules."
+  },
+  {
+   "id": "B",
+   "name": "All Devanagari",
+   "example": "आपका पेमेंट सक्सेसफुल हो गया है",
+   "desc": "English words transliterated into Devanagari as they are pronounced.",
+   "datasets": "IndicVoices Hindi (the largest source; annotators write English as pronounced and add the English spelling in [brackets]), IndicVoices-R, IndicTTS, Kathbath, SYSPIN",
+   "models": "Hindi-only fine-tunes: pocket-tts-hindi (932 h), Qwen3-TTS Hindi LoRAs, VoxCPM2 Indic LoRA, svara-TTS, Dhee Pravega; Flipkart's 2023 code-mixed TTS paper",
+   "vendors": "Gnani tolerates it; Cartesia accepts it",
+   "verdict": "Common in data, not the target",
+   "tone": "warn",
+   "pros": "Captures how the speaker actually pronounced the English word (Indian accent). Needs only a Devanagari tokenizer.",
+   "cons": "Spelling drifts with pronunciation (इस्टेसन and स्टेशन for station, औडर and ऑर्डर for order). An LLM will not produce it naturally. Small fine-tunes struggle with transliterated English and brand names."
+  },
+  {
+   "id": "C",
+   "name": "Romanized (WhatsApp style)",
+   "example": "aapka payment successful ho gaya hai",
+   "desc": "Everything in Latin letters, Hindi spelled phonetically the way people chat.",
+   "datasets": "No public Hinglish speech corpus is natively romanized. It appears only in text corpora (chat, LLM instruction sets) and in derived TTS sets where someone romanized Devanagari transcripts with a transliterator or an LLM",
+   "models": "Small community models on English-only tokenizers (Chatterbox-Turbo Hinglish, ~20 h), veena-hinglish (LLM-transliterated), rumik-oss-1 claims support but does not explain how",
+   "vendors": "Cartesia accepts it and calls it the highest-traffic combination; Sarvam and Smallest say it degrades quality; Gnani treats all-Latin text as English",
+   "verdict": "Convert at input",
+   "tone": "crit",
+   "pros": "What LLMs and users most often produce. Works on English-only tokenizers.",
+   "cons": "Spelling is uncontrolled (mein, me, main; hai, hain), so the model cannot know pronunciation reliably. Word-level language detection on romanized text reached only about 89% accuracy even after spelling normalisation (Sitaram et al. 2016). Models trained only on it lose Devanagari input."
+  }
+ ],
+ "dataset_rows": [
+  {
+   "dataset": "MUCS 2021 Hindi-English (OpenSLR-104)",
+   "convention": "A, inconsistent",
+   "lines": [
+    "दोस्तों bash में nested और multilevel if statement के spoken tutorial में आपका स्वागत है",
+    "इस tutorial के अनुसरण के लिए आपको लिनक्स operating system से परिचित होना चाहिए",
+    "यहाँ हम अपने ऑपरेटिंग सिस्टम के रूप में gnu/linux और लिबरऑफिस वर्जन 334 का उपयोग कर रहे हैं"
+   ],
+   "note": "About 90 h train + 5 h test of read technical tutorials. Re-uploaded under at least 4 names (ujs/hinglish, dianavdavidson/MUCS-*, inside agarwalayushi/hinglish), so do not count it twice. CC-BY-SA-4.0.",
+   "url": "https://www.openslr.org/104/"
+  },
+  {
+   "dataset": "IndicVoices Hindi (official columns)",
+   "convention": "B, with English spelling in brackets",
+   "lines": [
+    "verbatim: खाना भी होटल भी अच्छा है ... इधर मार्केट भी अच्छा है",
+    "normalized: खाना भी होटल [Hotel] भी अच्छा है ... इधर मार्केट [Market] भी अच्छा है",
+    "verbatim: अच्छा रेलवे इस्टेसन जाना है"
+   ],
+   "note": "Guideline: English words are written in Devanagari as pronounced, with the English spelling in brackets only for uninflected loanwords and names. A community derivative swaps the brackets in to produce A (अच्छा Railway Station जाना है), but also over-romanizes place names.",
+   "url": "https://huggingface.co/datasets/ai4bharat/IndicVoices"
+  },
+  {
+   "dataset": "agarwalayushi/hinglish (aggregate)",
+   "convention": "A, with a <hi-en> tag",
+   "lines": [
+    "<hi-en> यदि कंडीशन 2 true है तो statement 1 निष्पादित किया जाएगा ... जब conditions 1 और 2 दोनों true हैं",
+    "<hi-en> read command मानक input से data की एक line को पढ़ता है"
+   ],
+   "note": "815K clips, 2,264+ h, but 521K clips are the same Spoken-Tutorial / MUCS material. The tag is per utterance, not per word. Mixed licences.",
+   "url": "https://huggingface.co/datasets/agarwalayushi/hinglish"
+  },
+  {
+   "dataset": "ketav/hinglish-tts-data (derived)",
+   "convention": "C, converted",
+   "lines": [
+    "khitabi jeet mein federer ko do ghante minute ka waqt laga .",
+    "maine jigyasavash , giraffe ki bhaanti gardan oonchi kar dekhne ka prayatn kiya ."
+   ],
+   "note": "IndicTTS Hindi transcripts romanized so an English-only FastPitch or GPT-2 tokenizer could read them. Contains no genuinely code-mixed utterances.",
+   "url": "https://huggingface.co/datasets/ketav/hinglish-tts-data"
+  },
+  {
+   "dataset": "HumynLabs customer-support Hinglish",
+   "convention": "C",
+   "lines": [
+    "Mera order abhi tak nahi aaya, uska tracking kar sakte hain? Kal tak aana tha, mujhe lagta hai kahin kho gaya. Please update dein."
+   ],
+   "note": "One prompt read by many people; audio only. Not useful for text convention beyond showing how non-ASR teams write Hinglish.",
+   "url": "https://huggingface.co/datasets/HumynLabs/e-commerce-customersupport-hinglish-audio"
+  }
+ ],
+ "models": [
+  {
+   "model": "indus-pocket-tts",
+   "base": "Kyutai PocketTTS",
+   "data": "About 90 h of one voice, Hindi and Hinglish customer-service speech",
+   "convention": "A",
+   "tokenizer": "New 4,000-token SentencePiece covering Devanagari and Latin",
+   "romanized": "No: romanized Hindi is read as English",
+   "result": "51 ms first audio on one CPU thread; UTMOS 4.20",
+   "url": "https://huggingface.co/Indus-Labs/indus-pocket-tts"
+  },
+  {
+   "model": "IndicF5 Hindi-English code-switch (Tharshan)",
+   "base": "AI4Bharat IndicF5",
+   "data": "MUCS 2021, about 90 h",
+   "convention": "A",
+   "tokenizer": "Character vocabulary unchanged",
+   "romanized": "Not claimed",
+   "result": "Before: office came out as अफे. After: English words pronounced correctly, pure Hindi unchanged. The skill also carried over to 8 other Indian languages",
+   "url": "https://huggingface.co/Tharshan/indicf5_hindi-english_code_switch"
+  },
+  {
+   "model": "Veena",
+   "base": "Llama-style 3B to SNAC",
+   "data": "Proprietary, 60,000+ utterances from 4 voice artists",
+   "convention": "A",
+   "tokenizer": "Llama-3 BPE, no new tokens",
+   "romanized": "Not mentioned",
+   "result": "Claimed MOS 4.2",
+   "url": "https://huggingface.co/maya-research/veena"
+  },
+  {
+   "model": "CoriolisTechnologies orpheus-3b-tts-hindi",
+   "base": "Orpheus 3B (English)",
+   "data": "About 53 h: Rasa 18.6 h, Kathbath 12.1 h, Hinglish 22.1 h (from agarwalayushi/hinglish)",
+   "convention": "Devanagari plus A rows",
+   "tokenizer": "Llama-3.2 BPE unchanged",
+   "romanized": "Not claimed",
+   "result": "WER 0.309, CER 0.154, speaker similarity 0.70",
+   "url": "https://huggingface.co/CoriolisTechnologies/orpheus-3b-tts-hindi"
+  },
+  {
+   "model": "Qwen3-TTS Hindi LoRA and GRPO",
+   "base": "Qwen3-TTS 0.6B",
+   "data": "About 1,900 IndicVoices-R samples; GRPO on 863 prompts with a CER reward",
+   "convention": "B (Devanagari)",
+   "tokenizer": "Qwen BPE unchanged",
+   "romanized": "Not claimed",
+   "result": "CER 0.205 to 0.183 after GRPO; transliterated English brand names were its worst cases",
+   "url": "https://huggingface.co/akashicmarga/qwen3-tts-hindi-lora-grpo"
+  },
+  {
+   "model": "pocket-tts-hindi (Saryps Labs)",
+   "base": "PocketTTS architecture, trained from scratch",
+   "data": "932 h: IndicVoices Hindi 803 h + Kathbath 129 h",
+   "convention": "B (Devanagari)",
+   "tokenizer": "Hindi SentencePiece, 4,000 tokens",
+   "romanized": "No; code-switching not tested",
+   "result": "WER 23.3%, speaker similarity 0.93",
+   "url": "https://huggingface.co/saryps-labs/pocket-tts-hindi"
+  },
+  {
+   "model": "Chatterbox-Turbo Hinglish (ketav)",
+   "base": "Chatterbox-Turbo 350M",
+   "data": "About 20 h of one speaker: Hindi romanized with IndicXlit plus a 23,019-entry loanword dictionary, plus English",
+   "convention": "C",
+   "tokenizer": "GPT-2 BPE unchanged",
+   "romanized": "Yes, and only romanized: Devanagari no longer works",
+   "result": "No metrics published",
+   "url": "https://huggingface.co/ketav/chatterbox-turbo-hinglish"
+  },
+  {
+   "model": "XTTS Hinglish 265M (harrrshall)",
+   "base": "XTTS-v2, distilled 30 to 16 layers, RFT and DPO",
+   "data": "Not stated",
+   "convention": "A",
+   "tokenizer": "XTTS BPE",
+   "romanized": "Not claimed",
+   "result": "Reward was English-word ASR recall, to keep English words sounding English",
+   "url": "https://huggingface.co/harrrshall/xtts-hinglish-265m"
+  },
+  {
+   "model": "rumik-oss-1",
+   "base": "Cohere tiny-aya LLM plus Mimi codec",
+   "data": "Under 70,000 h: Emilia English ~40,000 h, IndicVoices, IndicVoices-R, Rasa, proprietary",
+   "convention": "A in all samples",
+   "tokenizer": "Multilingual (Latin and Indic)",
+   "romanized": "Claimed, mechanism not documented",
+   "result": "IndicEmo code-switched expressiveness 2.92 / 5 (vendor benchmark); non-commercial licence",
+   "url": "https://huggingface.co/rumik-ai/rumik-oss-1"
+  }
+ ],
+ "vendors": [
+  {
+   "vendor": "Sarvam (Bulbul)",
+   "convention": "A",
+   "quote": "Always use native script for Indic words (e.g., 'आपका order confirm हो गया है'). Transliterated input (e.g., 'Aapka order confirm ho gaya hai') significantly reduces output quality.",
+   "url": "https://docs.sarvam.ai/api-reference-docs/getting-started/models/bulbul"
+  },
+  {
+   "vendor": "Smallest.ai (Lightning)",
+   "convention": "A",
+   "quote": "Input text must use native script for each language ... Transliterated input degrades synthesis quality.",
+   "url": "https://docs.smallest.ai"
+  },
+  {
+   "vendor": "Gnani (Timbre)",
+   "convention": "A",
+   "quote": "Hinglish appears only as an internal outcome of auto detection on code-mixed Devanagari + Latin text. A message that's entirely in Latin letters ... always normalizes as English.",
+   "url": "https://docs.gnani.ai"
+  },
+  {
+   "vendor": "Cartesia (Sonic 3.6)",
+   "convention": "A, B or C",
+   "quote": "Pass the transcript in conventional written form: Devanagari, Latin script, or a mix. Romanized Hindi with English read-outs is the highest-traffic combination. Devanagari mixed with romanized Hindi (आपका order aa gaya hai) is not supported.",
+   "url": "https://docs.cartesia.ai"
+  },
+  {
+   "vendor": "Google, Azure, ElevenLabs, Krutrim",
+   "convention": "Not documented",
+   "quote": "No Hinglish script guidance found in their docs; they list hi-IN only.",
+   "url": ""
+  }
+ ],
+ "papers": [
+  {
+   "title": "Code-Mixed Text to Speech Synthesis under Low-Resource Constraints (Flipkart, SPECOM 2023)",
+   "convention": "B",
+   "finding": "Transliterated English into Devanagari to make one all-Devanagari corpus from separate Hindi and English data; produced code-mixed speech without code-mixed training examples, about 3 h for speaker adaptation.",
+   "url": "https://arxiv.org/abs/2312.01103"
+  },
+  {
+   "title": "Experiments with Cross-lingual Systems for Synthesis of Code-Mixed Text (Microsoft Research India and CMU, SSW 2016)",
+   "convention": "C input, converted to A",
+   "finding": "Pipeline: word-level language ID, transliterate Hindi words to Devanagari, then separate Hindi and English frontends. Language ID on romanized Hinglish reached only 78% (89% after spelling normalisation). Listeners preferred Hindi as the base language 79% to 17%.",
+   "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/08/ssw9_codemix_submit.pdf"
+  },
+  {
+   "title": "How I Built an Open-Source Hinglish TTS (Harshal Singh, 2026)",
+   "convention": "All converted to B at inference",
+   "finding": "No training: a small wrapper transliterates romanized input with IndicXlit and maps English loanwords to fixed Devanagari forms before IndicF5. Failure mode: IndicXlit turns mai into माई instead of मैं.",
+   "url": "https://harrrshall.github.io/hinglish-tts"
+  },
+  {
+   "title": "IndicVoices transcription guideline (AI4Bharat, ACL Findings 2024)",
+   "convention": "B with [English] glosses",
+   "finding": "Loanwords are written as pronounced, with the English spelling added in brackets only for uninflected loanwords; English-spoken numbers are written as words, not digits.",
+   "url": "https://arxiv.org/abs/2403.01926"
+  }
+ ],
+ "rules": [
+  "Store every transcript in mixed script (A) as the master copy.",
+  "Keep a fixed word list that decides once, for every word, whether it is written in Latin or Devanagari. For a voice agent: payment, order, OTP, account, confirm, meeting in Latin.",
+  "Never switch scripts inside a word. Write inflected English whole in Latin, or in Latin plus the Hindi suffix with one consistent separator.",
+  "Write acronyms in uppercase Latin (OTP, KYC, EMI, UPI) and let the normaliser decide how they are spoken.",
+  "Write numbers, dates and amounts as words in the language actually spoken, and check with an ASR round trip. indus-pocket-tts dropped a third of its number lines because audio and text disagreed.",
+  "Add an automatically generated romanized (C) column for each line, for a slice of training or for testing the input converter.",
+  "Never mix romanized Hindi with Devanagari in one utterance (Cartesia explicitly does not support it).",
+  "When measuring CER, convert ASR output to one script first: Whisper writes correctly spoken English in Devanagari (morning as मॉर्णिंग), which ranks models backwards."
+ ],
+ "volume": "Single-voice Hinglish agent voices in practice used about 20 to 90 h of one speaker on top of a pretrained multilingual or Indian base (indus 90 h, Chatterbox Hinglish 20 h, Coriolis Orpheus 53 h). Broad Hindi models used 900 to 2,000+ h.",
+ "pipeline": {
+  "steps": [
+   {
+    "title": "1. LLM reply",
+    "body": "Prompt the LLM to write Hindi in Devanagari and English in Latin, with a worked example in the prompt. Romanized words will still slip through.",
+    "tool": "System prompt with an example exchange"
+   },
+   {
+    "title": "2. Which words are Hindi",
+    "body": "Run word-level language ID on any Latin-script words. Skip acronyms and digits.",
+    "tool": "PhysicsWallah muril-hinglish-lid (Apache-2.0, 99.2% word accuracy, 15 to 20 ms per sentence on CPU)"
+   },
+   {
+    "title": "3. Convert Hindi words only",
+    "body": "Hindi words to Devanagari; English words and acronyms stay Latin.",
+    "tool": "Override list of the most common Hinglish words, then IndicXlit, with a word cache"
+   },
+   {
+    "title": "4. Numbers",
+    "body": "IDs digit by digit after OTP, number, PIN or code, or when 5+ digits; amounts, dates and times as Hindi words.",
+    "tool": "indus-pocket-tts normaliser (regex, under 0.1 ms; fix its rupee word order and AM/PM bugs first) or NeMo Hindi text normalisation (Linux)"
+   },
+   {
+    "title": "5. TTS",
+    "body": "A model trained on mixed-script text reads the result.",
+    "tool": "Same convention as the training data"
+   }
+  ],
+  "latency": "Measured on a laptop CPU: language ID 15 to 20 ms plus transliteration 30 to 60 ms per sentence, run once per sentence while the LLM streams the next one. With batching, a word cache or a GPU, expect roughly 10 to 30 ms per sentence (estimate). Run it on whole sentences or clauses: short fragments raise language-ID errors to 12.8% on the model's own card."
+ },
+ "tools": [
+  {
+   "tool": "Hybrid prototype: muril LID + override list + IndicXlit",
+   "does": "Romanized or mixed text to mixed script",
+   "keeps_english": "Yes",
+   "tested": "aapka order kal deliver ho jayega\nआपका order कल deliver हो जाएगा\n\nmera payment fail ho gaya, please check karo\nमेरा payment fail हो गया, please check करो\n\nMain is question ka main point samajh nahi paya\nमैं इस question का main point समझ नहीं पाया",
+   "speed": "50 to 80 ms per sentence (laptop CPU)",
+   "licence": "Apache-2.0 + MIT",
+   "url": "https://huggingface.co/PhysicsWallahAI/muril-hinglish-lid"
+  },
+  {
+   "tool": "muril-hinglish-lid (PhysicsWallah)",
+   "does": "Word-level Hindi or English label for romanized text; built as a TTS front-end",
+   "keeps_english": "n/a (labels only)",
+   "tested": "aapka/HIN order/ENG kal/HIN deliver/ENG ho/HIN jayega/HIN",
+   "speed": "15 to 20 ms per sentence (CPU)",
+   "licence": "Apache-2.0",
+   "url": "https://huggingface.co/PhysicsWallahAI/muril-hinglish-lid"
+  },
+  {
+   "tool": "hing-bert-lid (L3Cube)",
+   "does": "Word-level Hindi or English label",
+   "keeps_english": "n/a (labels only)",
+   "tested": "All four test sentences correct",
+   "speed": "15 to 20 ms per sentence (CPU)",
+   "licence": "CC-BY-4.0",
+   "url": "https://huggingface.co/l3cube-pune/hing-bert-lid"
+  },
+  {
+   "tool": "AI4Bharat IndicXlit",
+   "does": "Word-level transliteration, both directions",
+   "keeps_english": "No: transliterates every word, so it must sit behind language ID",
+   "tested": "thank you so much, aapka din accha ho\nथांक यू सो मुच, आपका दिन अच्छ हो",
+   "speed": "90 to 115 ms per sentence (CPU)",
+   "licence": "MIT (old; needs Python 3.10 and fairseq)",
+   "url": "https://github.com/AI4Bharat/IndicXlit"
+  },
+  {
+   "tool": "Google Input Tools (unofficial endpoint)",
+   "does": "Romanized Hindi to Devanagari",
+   "keeps_english": "No: English becomes Hindi-style Devanagari (पेमेंट, प्लीज)",
+   "tested": "kya aap mujhe OTP 4821 bhej sakte ho?\nक्या आप मुझे ोटप ४८२१ भेज सकते हो?",
+   "speed": "170 to 480 ms (network)",
+   "licence": "Closed, no SLA",
+   "url": ""
+  },
+  {
+   "tool": "indic-transliteration and Aksharamukha",
+   "does": "Rule-based scholarly schemes",
+   "keeps_english": "No",
+   "tested": "aapka order kal deliver ho jayega\nआप्क ओर्देर् कल् देलिवेर् हो जयेग",
+   "speed": "under 1 ms",
+   "licence": "MIT / AGPL-3.0",
+   "url": "https://github.com/indic-transliteration/indic_transliteration_py"
+  },
+  {
+   "tool": "Small local LLMs (Qwen2.5-1.5B, Gemma-3-1B)",
+   "does": "Prompted transliteration",
+   "keeps_english": "Unreliable: translated or invented words",
+   "tested": "aapka order kal deliver ho jayega\nआपका व्याख्या कल डैक्यूलेशन हो जायगेका",
+   "speed": "0.5 to 1.8 s per sentence",
+   "licence": "Apache-2.0 / Gemma",
+   "url": ""
+  },
+  {
+   "tool": "Sarvam transliterate API",
+   "does": "Transliteration with a spoken-form option for numbers (English or native)",
+   "keeps_english": "Keeps English in its docs example; not tested",
+   "tested": "",
+   "speed": "Network call",
+   "licence": "Closed, paid",
+   "url": "https://docs.sarvam.ai/api-reference/text/transliterate-text.md"
+  },
+  {
+   "tool": "indus-pocket-tts normaliser",
+   "does": "Hindi number, currency, date, time, unit and acronym normalisation",
+   "keeps_english": "Leaves English words alone",
+   "tested": "आपका OTP 4821 है\nआपका O T P चार आठ दो एक है\n\nआपका order 2 दिन में 1500 रुपये\nआपका order दो दिन में डेढ़ हज़ार रुपये",
+   "speed": "under 0.1 ms",
+   "licence": "MIT",
+   "url": "https://huggingface.co/Indus-Labs/indus-pocket-tts"
+  },
+  {
+   "tool": "NVIDIA NeMo text processing (Hindi)",
+   "does": "Hindi text normalisation (WFST); a hi_en mode exists only for ASR",
+   "keeps_english": "Expects Devanagari input",
+   "tested": "₹111\nएक सौ ग्यारह रुपए",
+   "speed": "Not measured",
+   "licence": "Apache-2.0 (Linux wheels only)",
+   "url": "https://github.com/NVIDIA/NeMo-text-processing"
+  },
+  {
+   "tool": "IndicTrans2",
+   "does": "Translation, not transliteration",
+   "keeps_english": "No: changes the words (deliver can become वितरित)",
+   "tested": "",
+   "speed": "Hundreds of ms",
+   "licence": "MIT",
+   "url": "https://github.com/AI4Bharat/IndicTrans2"
+  }
+ ],
+ "options": [
+  {
+   "option": "1. LLM writes mixed script",
+   "how": "Prompt the LLM for Hindi in Devanagari and English in Latin; the TTS is trained on the same.",
+   "pros": "Zero added latency; best pronunciation; matches the public data",
+   "cons": "The LLM drifts to romanized after a romanized user turn, and Devanagari can pull it toward formal newsreader Hindi",
+   "latency": "0 ms",
+   "used_by": "Sarvam Bulbul v3 guidance, indus-pocket-tts"
+  },
+  {
+   "option": "2. Convert at the input",
+   "how": "Accept any script; word-level language ID, transliterate Hindi words only, normalise numbers, then TTS.",
+   "pros": "The LLM can write natural casual Hinglish; robust to drift",
+   "cons": "A second model to serve; a wrong label is audible as a mispronounced word",
+   "latency": "About 10 to 30 ms per sentence (50 to 80 ms measured on a laptop CPU)",
+   "used_by": "PhysicsWallah (muril-hinglish-lid is built for this), harrrshall/hinglish-tts, a LiveKit + Sarvam practitioner repo"
+  },
+  {
+   "option": "3. Train the TTS on romanized text",
+   "how": "Romanize a Devanagari corpus and train on Latin-script Hindi.",
+   "pros": "No front-end; matches what LLMs naturally emit",
+   "cons": "No public romanized speech corpus; spelling is one-to-many (kam: कम or काम); the model must guess the language of main, to, is and use; weakest pronunciation",
+   "latency": "0 ms",
+   "used_by": "Only small community models (Chatterbox-Turbo Hinglish)"
+  },
+  {
+   "option": "4. Train on several conventions",
+   "how": "Same audio, 2 or 3 transcripts: all-Devanagari, mixed, romanized.",
+   "pros": "The TTS tolerates loanwords in either script; IndicVoices gives two conventions of the same audio for free",
+   "cons": "Romanized copy is only as good as the romanizer; risk of mixing phonologies",
+   "latency": "0 ms",
+   "used_by": "No published TTS found; Sarvam does it for ASR outputs"
+  }
+ ]
+}

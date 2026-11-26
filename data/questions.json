@@ -1,0 +1,18 @@
+[
+ {
+  "q": "Real TTFB under concurrency",
+  "a": "Published numbers are single-stream and chosen by the publisher. Coval measures hosted APIs only. Higgs TTS 3 and Gepard-1.0 are the only ones that published concurrency numbers, and indus-pocket-tts published a per-stream CPU benchmark with a script to reproduce it."
+ },
+ {
+  "q": "How much data a new language needs",
+  "a": "Documented cases so far: indus-pocket-tts used about 90 h of one Hindi voice; pocket-tts-hindi used 932 h; IndicF5 about 1,417 h; svara-TTS 2,000+ h. VoxCPM2 claims 5 to 10 minutes for speaker adaptation, which is a different task from adding a language."
+ },
+ {
+  "q": "Indic quality",
+  "a": "Only 5 native-streaming, commercially licensed models support Hindi today (VoxCPM2, Orpheus, indus-pocket-tts, dots.tts, ZONOS2), and only indus-pocket-tts explicitly claims Hinglish. None publishes a Hinglish benchmark, and dots.tts's own Hindi WER (14.2%) is double MiniMax's. SpeechArenaBench is the credible Indic evaluation but has no standing leaderboard, so you will have to test Hindi and Hinglish yourself."
+ },
+ {
+  "q": "Whether emotion tags survive fine-tuning",
+  "a": "Every model with tag control trained those tags in. No documentation covers what happens to them after domain adaptation; indus-pocket-tts explicitly ships without tags."
+ }
+]

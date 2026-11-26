@@ -1,0 +1,30 @@
+[
+ {
+  "runtime": "vLLM-Omni",
+  "by": "vLLM project",
+  "gives": "Streaming output, full-duplex realtime serving (audio in and out), multi-stage pipeline abstraction, pipelined stage overlap.",
+  "models": "Qwen3-TTS (1.7B variants), CosyVoice3, VoxCPM2, OmniVoice, AuK and AuK-Flash, Breeze-TTS-2, MOSS-TTS (Nano, standard, TTSD, Realtime, VoiceGenerator), Higgs Audio v2 and v3, IndexTTS-2 and 2.5, Fish S2-Pro, Audio8, Voxtral TTS, Ming-omni-tts, GLM-TTS, MiMo-Audio, Covo-Audio-Chat, Gepard-1.0",
+  "url": "https://docs.vllm.ai/projects/vllm-omni/en/latest/models/supported_models/"
+ },
+ {
+  "runtime": "SGLang-Omni",
+  "by": "SGLang, LMSYS",
+  "gives": "OpenAI-compatible /v1/audio/speech, batch, streaming (raw PCM with stream: true), uploaded voices.",
+  "models": "Higgs Audio v3, MOSS-TTS, MOSS-TTS Local, Fish S2-Pro, Qwen3-TTS, Voxtral TTS, Ming-omni-tts, dots.tts, ZONOS2",
+  "url": "https://sgl-project.github.io/sglang-omni/"
+ },
+ {
+  "runtime": "sherpa-onnx",
+  "by": "k2-fsa, Apache-2.0",
+  "gives": "On-device, CPU and embedded. 12 language bindings; Android, iOS, desktop, HarmonyOS, WASM. Offline synthesis documented; streaming TTS not stated.",
+  "models": "Piper, Matcha, ZipVoice, Pocket TTS, Supertonic, Kokoro-82M, VITS",
+  "url": "https://github.com/k2-fsa/sherpa-onnx"
+ },
+ {
+  "runtime": "audio.cpp",
+  "by": "ggml, pure C++",
+  "gives": "TTS, STT, VAD and voice conversion in one engine, no Python. Initial streaming support per model family from mid-2026. Its GGUFs are not interchangeable with llama.cpp GGUFs.",
+  "models": "Supertonic-3, Qwen3-TTS (0.6B, 1.7B), MioTTS, dots.tts variants, Irodori-TTS, Magpie Multilingual, PocketTTS",
+  "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf"
+ }
+]

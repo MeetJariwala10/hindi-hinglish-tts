@@ -1,0 +1,65 @@
+[
+ {
+  "model": "OpenAudio S2",
+  "rank": "15",
+  "rating": "1525 ±32",
+  "votes": "584",
+  "status": "Active"
+ },
+ {
+  "model": "OpenAudio S1",
+  "rank": "24",
+  "rating": "1508 ±31",
+  "votes": "582",
+  "status": "Active"
+ },
+ {
+  "model": "Chatterbox",
+  "rank": "28",
+  "rating": "1479 ±19",
+  "votes": "1,797",
+  "status": "Active"
+ },
+ {
+  "model": "Kokoro v1.0",
+  "rank": "30",
+  "rating": "1477 ±25",
+  "votes": "1,033",
+  "status": "Retired"
+ },
+ {
+  "model": "CosyVoice 2.0",
+  "rank": "&mdash;",
+  "rating": "1447 ±90",
+  "votes": "58",
+  "status": "Preliminary"
+ },
+ {
+  "model": "Maya 1",
+  "rank": "35",
+  "rating": "1410 ±33",
+  "votes": "467",
+  "status": "Retired"
+ },
+ {
+  "model": "Magpie Multilingual",
+  "rank": "34",
+  "rating": "1406 ±24",
+  "votes": "1,056",
+  "status": "Retired"
+ },
+ {
+  "model": "Fluxions Vui",
+  "rank": "38",
+  "rating": "1392 ±57",
+  "votes": "153",
+  "status": "Active"
+ },
+ {
+  "model": "Veena",
+  "rank": "39",
+  "rating": "1363 ±33",
+  "votes": "510",
+  "status": "Retired"
+ }
+]

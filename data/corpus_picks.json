@@ -1,0 +1,43 @@
+[
+  {"group": "Expressive Hindi: studio and acted", "items": [
+    {"name": "Rasa", "why": "the best open expressive Hindi: about 51 h in two studio voices (48 kHz) with emotion, conversation, news and narration styles. CC BY 4.0, gated on Hugging Face."},
+    {"name": "IISc SYSPIN_S1.0 Corpus (Hindi)", "why": "about 110 h of human-checked studio Hindi in one male and one female voice (48 kHz, 24-bit). Neutral reading: the cleanest large base-voice data. CC BY 4.0, open."},
+    {"name": "IndicTTS Phase 3 (IndicTTS23) - Hindi Female Mono", "why": "about 10 h of studio Hindi, including about 1 h of children's stories. CC BY 4.0, open."},
+    {"name": "Indic TTS Database (IIT Madras) - Hindi", "why": "two studio voices (about 10 h) with Indian English from the same speakers. Commercial use allowed under the IIT Madras licence; by request."},
+    {"name": "STORiCo: Hindi Storytelling TTS", "why": "16.8 h of one narrator voicing children's stories, with narrator and character labels. The most expressive open Hindi narration, but 16 kHz and academic use only."},
+    {"name": "Basis Global Emotions", "why": "3.4 h of Hindi from 47 speakers, each line at three emotion intensities plus whisper and scream (48 kHz). Commercial use allowed, no redistribution; by request."},
+    {"name": "IITKGP-SEHSC (Simulated Emotion Hindi Speech Corpus)", "why": "the classic acted Hindi emotion set from 10 radio artists, including sarcasm. By request; its counts come from secondary sources."}
+  ]},
+  {"group": "Natural Hindi at scale (clean it first)", "items": [
+    {"name": "IndicVoices-R", "why": "74.6 h of natural unscripted Hindi from 399 speakers, restored to 48 kHz with per-clip quality data. CC BY 4.0, gated."},
+    {"name": "Chaashini", "why": "1,395 h of filtered single-speaker Hindi talks, podcasts and interviews at 24 kHz. Machine transcripts; the rights to the source recordings are unclear."},
+    {"name": "Basis Conversations 1500", "why": "182 h of Hindi multi-party conversation at 48 kHz, one track per speaker. Commercial use allowed, no redistribution; machine transcripts."},
+    {"name": "YODAS / YODAS2 (Hindi hi000, hi100)", "why": "about 480 h of YouTube Hindi with uploader captions, CC BY 3.0. Check captions against audio and denoise before use."},
+    {"name": "Vaani", "why": "the biggest pool of natural Hindi speakers (crowd phone recordings), mostly untranscribed. Suits pseudo-labelling and speaker diversity after strict filtering."}
+  ]},
+  {"group": "Hinglish (code-mixed)", "items": [
+    {"name": "CoSHE-Eval: Code-Switching ASR Benchmark for Hindi-English", "why": "30 h of real Hinglish conversations, interviews and podcasts with mixed-script human transcripts. Research use only."},
+    {"name": "MUCS 2021 sub-task 2 (Hindi-English code-switched)", "why": "the only sizeable open natural Hinglish: about 90 h of technical tutorials at 16 kHz, CC BY-SA 4.0. Flat delivery; use for pronunciation coverage."},
+    {"name": "HiACC: Hinglish Adult & Children Code-switched corpus", "why": "5.2 h of genuine Hinglish with code-switch tags, CC BY 4.0. For evaluation and code-mix pronunciation."},
+    {"name": "Vartalaap", "why": "5,446 h of Hinglish two-channel support calls, but synthetic: useful for turn-taking structure, not for voice quality. Non-commercial."},
+    {"name": "700hrs Hindi-English-Hinglish TTS data (shiprocket-ai)", "why": "776 h of mixed Hindi, English and Hinglish of unclear origin; verify its sources before any use."}
+  ]},
+  {"group": "Expressive English", "items": [
+    {"name": "Expresso", "why": "40 h of studio 48 kHz speech in four voices: read styles plus improvised dialogue. Non-commercial."},
+    {"name": "EARS", "why": "100 h of anechoic studio speech from 107 speakers, whisper to yell, 22 emotions. Non-commercial."},
+    {"name": "Open Yap 1K", "why": "1,000 h of 48 kHz two-channel conversations between people who know each other. Free for commercial use, by request."},
+    {"name": "CANDOR Corpus v1.1", "why": "850+ h of natural two-person video calls; its licence now allows commercial use."},
+    {"name": "Seamless Interaction Dataset", "why": "4,000+ h of face-to-face pairs at 48 kHz, one channel per speaker. Non-commercial."},
+    {"name": "Emilia-YODAS", "why": "about 92k h of spontaneous English from YouTube under CC BY 4.0 (the original Emilia is non-commercial). Filter further before use."},
+    {"name": "otoSpeech-full-duplex-processed-141h", "why": "141 h of cleaned two-channel dialogue at 44.1 kHz, CC BY 4.0."},
+    {"name": "DailyTalk", "why": "20 h of studio conversation recorded for conversational TTS, two voices."}
+  ]},
+  {"group": "Indian English and Indian-accented English", "items": [
+    {"name": "NPTEL2020 Indian English Speech Dataset", "why": "15,700 h of Indian lecturers speaking English, CC BY 4.0. Lecture style and needs cleaning."},
+    {"name": "Indic TTS (IIT Madras) - English recordings", "why": "studio 48 kHz Indian-accented English voices across many first languages, by request. Read, low prosodic range."},
+    {"name": "SPIRE-SIES", "why": "170.83 h of spontaneous Indian-accented English from crowd phones, by request form; 23 h transcribed."},
+    {"name": "Defined.ai Indian English Podcasts", "why": "250 h of wideband Indian-English podcasts, paid: the only highly expressive wideband Indian-English source found."},
+    {"name": "EdAcc", "why": "natural conversational English with an Indian-English slice and Hindi-L1 speakers, CC BY-SA 4.0. Small; for evaluation and light fine-tuning."},
+    {"name": "Svarah", "why": "9.6 h of Indian-accented English, CC BY 4.0. An evaluation and prompt-voice set, too small to train on."}
+  ]}
+]

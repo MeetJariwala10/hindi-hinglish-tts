@@ -1,0 +1,83 @@
+{
+ "question": "Does the model know the total output duration before it emits the first frame? If yes, it can never stream natively. That is the training objective, not a missing feature.",
+ "quote": "F5-TTS, from its own abstract: \"the text input is simply padded with filler tokens to the same length as input speech, and then the denoising is performed for speech generation.\" Total length is a precondition of the forward pass, which rules out F5, E2, IndicF5, ZipVoice and MegaTTS3 at once.",
+ "families": [
+  {
+   "id": "A",
+   "name": "Autoregressive codec LM",
+   "streams": "yes",
+   "desc": "Text becomes discrete audio tokens, left to right, then a causal decoder produces the waveform. Latency floor is tokens per chunk times frame period, plus vocoder lookahead. The dominant design in 2026.",
+   "examples": "Qwen3-TTS, Orpheus, MOSS-TTS, OpenAudio S2-Pro (DualAR), Higgs TTS 3, Gepard-1.0, Dia, Llasa, Spark-TTS. Chatterbox has the architecture but ships no streaming API."
+  },
+  {
+   "id": "B",
+   "name": "AR LM plus chunk-aware causal flow matching",
+   "streams": "yes",
+   "desc": "The flow-matching decoder is made causal and chunked so it can run on a partial token stream. One model serves streaming and non-streaming. This is the trick that makes CosyVoice stream.",
+   "examples": "CosyVoice 2, Fun-CosyVoice 3, FireRedTTS-2 (12.5 Hz streaming tokenizer), GLM-TTS, Dhee Pravega"
+  },
+  {
+   "id": "C",
+   "name": "Delayed streams modeling",
+   "streams": "yes",
+   "desc": "A decoder-only LM over time-aligned text and audio streams with a fixed delay between them. Audio behind text gives TTS, text behind audio gives ASR, from the same architecture.",
+   "examples": "Kyutai TTS (16-step, 1.28 s shift, Mimi codec)"
+  },
+  {
+   "id": "D",
+   "name": "Continuous-latent autoregression",
+   "streams": "yes",
+   "desc": "Autoregressive over continuous VAE latents instead of discrete tokens. A small head (diffusion, DiT or consistency MLP) produces each next frame or patch. Avoids lossy quantization and still emits frame by frame. The fastest-growing family in 2026.",
+   "examples": "VibeVoice (next-token diffusion), PocketTTS (CALM, consistency MLP, 100M), indus-pocket-tts, dots.tts (Qwen2.5-1.5B plus DiT head, MeanFlow 4-step), CuteTTS (230M)"
+  },
+  {
+   "id": "E",
+   "name": "Tokenizer-free local diffusion",
+   "streams": "yes",
+   "desc": "Text-semantic LM, then a residual acoustic model, then a local diffusion decoder over speech latents, trained end to end under one diffusion objective with no external speech tokenizer.",
+   "examples": "VoxCPM2 (ships generate_streaming), Kizagan-TTS (Turkish fine-tune)"
+  },
+  {
+   "id": "F",
+   "name": "Non-autoregressive flow matching",
+   "streams": "no",
+   "desc": "Duration is fixed up front by padding text to the target audio length. Structural, not an implementation gap.",
+   "examples": "F5-TTS, E2-TTS, IndicF5, ZipVoice, MegaTTS3, Vagdhenu, Irodori-TTS"
+  },
+  {
+   "id": "G",
+   "name": "NAR discrete diffusion LM",
+   "streams": "no",
+   "desc": "Maps text straight to multi-codebook acoustic tokens with full-codebook masking. Very fast in batch (RTF 0.025) and no help for first-packet latency.",
+   "examples": "OmniVoice (600+ languages, 581k h), MaskGCT, Amphion Metis"
+  },
+  {
+   "id": "H",
+   "name": "Rectified flow and MMDiT",
+   "streams": "no",
+   "desc": "Multimodal LLM for semantics, a VAE for acoustics, and a hybrid rectified-flow transformer. Distillation cuts steps but does not make it incremental.",
+   "examples": "Tencent AuK (AuK-Flash is 4-step, 4.5x faster), Dramabox"
+  },
+  {
+   "id": "I",
+   "name": "AR text-to-semantic plus NAR semantic-to-mel",
+   "streams": "no",
+   "desc": "The first stage is autoregressive and the second is not, so the pipeline stalls on the second stage. Long text is split into segments joined by silence, which is simulated streaming.",
+   "examples": "IndexTTS 2.5 (Zipformer S2M, codec cut from 50 Hz to 25 Hz)"
+  },
+  {
+   "id": "J",
+   "name": "VITS line: VAE, flow and adversarial",
+   "streams": "no",
+   "desc": "End-to-end parallel generation. Fast and tiny, which is why it dominates on-device, but it produces the utterance as one unit.",
+   "examples": "Piper, MeloTTS, MMS-TTS (1,100+ languages), sanoTTS"
+  },
+  {
+   "id": "K",
+   "name": "StyleTTS2 line",
+   "streams": "no",
+   "desc": "Styles as a latent variable via diffusion, WavLM as discriminator, differentiable duration modeling. Human-level quality in the paper, but whole-utterance.",
+   "examples": "StyleTTS 2, Kokoro-82M (plus ISTFTNet), Vokan"
+  }
+ ]
+}
