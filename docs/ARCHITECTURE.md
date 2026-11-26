@@ -45,3 +45,5 @@ The site sends nothing anywhere. It loads no fonts, scripts or images from the i
 ## Where it runs
 
 Anywhere that serves static files, or nowhere: `site/index.html` works opened straight from disk. The public website is `_site/`, built by `scripts/publish.py` and deployed to GitHub Pages by `.github/workflows/pages.yml`. `scripts/serve.py` serves the repository locally for previews and sharing.
+
+To publish: in the repository's settings, under Pages, set Source to "GitHub Actions"; every push to `main` then deploys. To preview the published site locally, run `python3 scripts/publish.py && python3 -m http.server 8000 --bind 127.0.0.1 -d _site`. A fork must first change `site_url` and `repo_url` in `data/site.json`.
